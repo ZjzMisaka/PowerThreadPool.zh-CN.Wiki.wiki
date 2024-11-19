@@ -1,20 +1,22 @@
-### WorkPriority
-WorkPriority signifies the priority level of the works that needs to be undertaken.  
-Works with a higher WorkPriority are executed earlier than those with a lower priority. This facilitates a more efficient and organized execution of works, particularly in situations where certain works are more critical or time-sensitive than others. By setting the WorkPriority, the order and speed of work execution in the applications can be effectively controlled.  
+### 任务优先级
+
+`WorkPriority` 表示需要执行的任务的优先级.   
+优先级较高的任务会比优先级较低的任务更早执行. 这有助于更高效和有序地执行任务, 特别是在某些任务比其他任务更为关键或时间敏感的情况下. 通过设置 `WorkPriority`, 可以有效地控制应用程序中任务执行的顺序和速度. 
 
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
-    // Do something
+    // 执行一些操作
 }, new WorkOption()
 {
     WorkPriority = 2
 });
 ```
 
-### ThreadPriority
-ThreadPriority pecifies the scheduling priority of a System.Threading.Thread.  
-However, handling this attribute requires a degree of caution. Modifying the ThreadPriority could potentially lead to problems such as thread starvation or priority inversion, which could detrimentally affect the application's performance or even cause it to become unresponsive. Therefore, it is important to tread carefully while setting the ThreadPriority, ensuring its implications are thoroughly understood.  
+### 线程优先级
+
+`ThreadPriority` 指定了 `System.Threading.Thread` 的调度优先级.   
+然而, 处理此属性时需要特别谨慎. 修改 `ThreadPriority` 可能会导致诸如线程饥饿或优先级反转等问题, 这些问题可能会对应用程序的性能产生不利影响, 甚至可能导致应用程序无响应. 因此, 在设置 `ThreadPriority` 时, 必须确保充分理解其可能的影响, 谨慎对待. 
 
 ```csharp
 powerPool.QueueWorkItem(() =>
