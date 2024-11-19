@@ -1,4 +1,4 @@
-A Group can be set for a work using [WorkOption.Group](https://github.com/ZjzMisaka/PowerThreadPool/wiki/WorkOption).  
+可以使用 [WorkOption.Group](WorkOption) 为任务设置一个组.   
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
@@ -8,33 +8,37 @@ powerPool.QueueWorkItem(() =>
     Group = "GroupName"
 });
 ```
-This way, the execution of works can be controlled in batches through the already set group.  
+这样, 通过已经设置的组可以批量控制任务的执行.   
 ```csharp
 powerPool.GetGroup("GroupName").Wait();
 powerPool.Wait(powerPool.GetGroupMemberList("GroupName"));
 ```
-### Group Object
-`PowerPool.GetGroup(string groupName)` will return a group object, which have funcions for control the works belonging to the group.  
-### Properties
-[Get only]  
-**Group name**
+
+### 组对象
+`PowerPool.GetGroup(string groupName)` 将返回一个组对象, 该对象具有控制属于该组的任务的功能. 
+
+### 属性
+[只读]  
+**组名**
 ```csharp
 string Name;
 ```
-### Group Control
-The group object has the following functions for group control, similar to the [pool and work control](Work-Control).  
-|name|summary|result|
+
+### 组控制
+组对象具有以下用于组控制的功能, 类似于 [线程池和任务控制](Work-Control).   
+
+|名称|摘要|返回结果|
 |---|---|---|
-|Add(string workID)|Add work to group.|Returns false if the work does not exist. <br />Modifies WorkOption.Group.|
-|Remove(string workID)|Remove work from group.|Returns false if work does not exist, or if the work does not belong to the group|
-|Wait()|Wait until all the work belonging to the group is done.||
-|WaitAsync()|Wait until all the work belonging to the group is done.||
-|Fetch<TResult>(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|Fetch(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync<TResult>(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|FetchAsync(bool removeAfterFetch = false)|Fetch the work result.|Return a list of work result|
-|Stop(bool forceStop = false)|Stop all the work belonging to the group.|Return false if no thread running|
-|Pause()|Pause all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
-|Resume()|Resume all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
-|Cancel()|Cancel all the work belonging to the group.|Return a list of IDs for work that doesn't exist|
+|Add(string workID)|将任务添加到组. |如果任务不存在, 则返回 `false`. <br />修改 `WorkOption.Group`. |
+|Remove(string workID)|从组中移除任务. |如果任务不存在, 或者任务不属于该组, 则返回 `false`. |
+|Wait()|等待直到该组中的所有任务完成. ||
+|WaitAsync()|异步等待直到该组中的所有任务完成. ||
+|Fetch<TResult>(bool removeAfterFetch = false)|获取任务结果. |返回任务结果列表. |
+|Fetch(bool removeAfterFetch = false)|获取任务结果. |返回任务结果列表. |
+|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false)|获取任务结果. |返回任务结果列表. |
+|FetchAsync<TResult>(bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
+|FetchAsync(bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
+|Stop(bool forceStop = false)|停止该组中的所有任务. |如果没有线程在运行, 则返回 `false`. |
+|Pause()|暂停该组中的所有任务. |返回不存在的任务的ID列表. |
+|Resume()|恢复该组中的所有任务. |返回不存在的任务的ID列表. |
+|Cancel()|取消该组中的所有任务. |返回不存在的任务的ID列表. |
