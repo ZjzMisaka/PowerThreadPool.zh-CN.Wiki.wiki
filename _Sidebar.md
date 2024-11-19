@@ -1,6 +1,6 @@
 ## [主页](Home) 
 
-### Features
+### 特性
 - [线程池控制 | 任务控制](Work-Control)
     - [停止](Work-Control#pause-resume-stop)
     - [暂停](Work-Control#pause-resume-stop)
@@ -32,14 +32,14 @@
 - [无锁](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
  
 ### [API总览](API-Summary)  
-**Core**
+**核心**
 - [PowerPool](PowerPool)  
 
-**Results**
+**返回值**
 - [ExecuteResult](ExecuteResult)  
 - [RetryInfo](RetryInfo)  
 
-**Options**
+**配置**
 - [PowerPoolOption](PowerPoolOption)  
 - [DestroyThreadOption](DestroyThreadOption)  
 - [WorkOption](WorkOption)  
