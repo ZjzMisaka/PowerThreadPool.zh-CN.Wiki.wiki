@@ -5,13 +5,13 @@
 ### 属性
 
 [仅获取]  
-**System.Timers.Timer.Elapsed 事件被触发的日期/时间. **  
+**System.Timers.Timer.Elapsed 事件被触发的日期/时间.**  
 ```csharp
 DateTime SignalTime;
 ```
 
 [仅获取]  
-**线程池的运行时长. **  
+**线程池的运行时长.**  
 ```csharp
 TimeSpan RuntimeDuration;
 ```
