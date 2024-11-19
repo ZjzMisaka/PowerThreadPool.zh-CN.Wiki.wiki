@@ -1,9 +1,9 @@
-## Properties
-**The time, in milliseconds, between events.**
+## 属性
+**事件触发之间的时间间隔 (毫秒).**
 ```csharp
 double Interval;
 ```
-**Occurs when the interval elapses, but only if the thread pool is in the Running state.**
+**达到间隔时触发, 但仅当线程池处于运行状态时触发.**
 ```csharp
 Action<RunningTimerElapsedEventArgs> Elapsed;
 ```
