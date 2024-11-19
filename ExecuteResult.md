@@ -1,37 +1,37 @@
 ## Properties
-[Get only] **Work id.**
+[只读] **任务id.**
 ```csharp
 string ID;
 ```
-[Get only] **Result of the work.**
+[只读] **任务的返回值.**
 ```csharp
 TResult Result;
 ```
-[Get only] **Status of the work.**
+[只读] **任务的状态.**
 ```csharp
 Status Status;
 ```
-[Get only] **If failed, the exception will be stored here.**
+[只读] **如果执行失败, 将会在此存放异常.**
 ```csharp
 Exception Exception;
 ```
-[Get only] **Queue datetime.**
+[只读] **开始排队时间.**
 ```csharp
 DateTime QueueDateTime;
 ```
-[Get only] **Start datetime.**
+[只读] **开始执行时间.**
 ```csharp
 public DateTime StartDateTime;
 ```
-[Get only] **End datetime.**
+[只读] **结束执行时间.**
 ```csharp
 public DateTime EndDateTime;
 ```
-[Get only] **Retry information.**
+[只读] **重试信息.**
 ```csharp
 public RetryInfo RetryInfo;
 ```
-## Enums
+## 枚举
 ```csharp
 enum Status { Succeed, Failed, Canceled, Stopped, ForceStopped };
 ```
