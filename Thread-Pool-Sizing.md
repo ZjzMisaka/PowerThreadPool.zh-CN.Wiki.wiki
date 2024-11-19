@@ -1,7 +1,7 @@
-The thread count adjusts dynamically based on the workload experienced by the threads in the pool.  
+线程池的线程数会根据线程池的工作负载进行动态调整.  
 
-### Max threads 
-Maximum number of threads can be setted through PowerPoolOption. MaxThreads (the default value is the number of processor cores * 2), at which point the number of threads maintained by the thread pool will stabilize at this count, unless the [DestroyThreadOption](DestroyThreadOption) property is set.
+### 最大线程数 
+最大线程数可以通过`PowerPoolOption.MaxThreads`设置 (默认值是处理器核心数 * 2), 此时， 线程池维护的线程数将稳定在此计数， 除非设置了 [DestroyThreadOption](DestroyThreadOption) 属性.
 
 ```csharp
 // MaxThreads == the number of processor cores * 2
@@ -15,10 +15,10 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
 });
 ```
 
-### Automatically destroy idle threads
-After setting the DestroyThreadOption, the initial number of threads in the thread pool will be set to DestroyThreadOption.MinThreads. When all threads are busy and a new work is added, new threads will be created until the number reaches PowerPoolOption.MaxThreads. 
+### 自动销毁空闲线程
+设置`DestroyThreadOption后, 线程池中的初始线程数将被设置为DestroyThreadOption.MinThreads. 当所有线程都很忙并且添加了一个新任务时, 新的线程将被创建, 直到线程数量达到PowerPoolOption.MaxThreads.  
 
-When a thread becomes idle, it will remain idle and wait for new works until the wait time exceeds DestroyThreadOption.KeepAliveTime. After this time, the thread will be released unless the current number of threads is equal to DestroyThreadOption.MinThreads.
+当线程变为空闲状态时, 它将保持空闲状态并等待新的工作, 直到等待时间超过`DestroyThreadOption.KeepAliveTime`. 在此之后, 除非当前线程数等于`DestroyThreadOption.MinThreads`, 否则线程将被销毁释放.  
 
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption()
@@ -28,8 +28,8 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
 });
 ```
 
-### Thread starvation
-If there are long-running works (i.e., works where WorkOption.LongRunning is true), the maximum number of threads in the thread pool will be MaxThreads plus the number of long-running works. This design specifically addresses thread starvation by allowing long-running works to operate on additional threads, ensuring that short-term works retain access to the thread pool and can be processed without undue delay.
+### 线程饥饿
+如果有长时间运行的任务 (即`WorkOption.LongRunning`值为真), 线程池中的最大线程数将是MaxThreads加上长时间运行的任务数. 这种设计通过允许长时间运行的任务在其他线程上运行来专门解决线程饥饿问题, 确保短期任务可以对线程池进行访问, 并且任务的执行不会被过度延迟.  
 
 ```csharp
 // Thread count == 8
