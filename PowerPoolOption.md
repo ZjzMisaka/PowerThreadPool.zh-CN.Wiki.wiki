@@ -39,7 +39,7 @@ bool ClearResultStorageWhenPoolStart;
 ```csharp
 bool ClearFailedWorkRecordWhenPoolStart;
 ```
-**创建类型为 `IStealablePriorityCollection<T>` 的 `string` 实例的工厂函数. **
+**创建类型为 `IStealablePriorityCollection<T>` 的 `string` 泛型实例的工厂函数. **
 ```csharp
 Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```
