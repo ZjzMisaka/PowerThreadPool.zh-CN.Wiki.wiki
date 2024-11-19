@@ -1,49 +1,50 @@
-## Properties
-**The maximum number of threads that the thread pool can support.**
+## 属性
+**线程池可支持的最大线程数. **
 ```csharp
 int MaxThreads;
 ```
-**The option for destroying threads in the thread pool.**
+**线程池中销毁线程的选项. **
 ```csharp
 DestroyThreadOption DestroyThreadOption;
 ```
-**The total maximum amount of time that all works in the thread pool are permitted to run collectively before they are terminated.**
+**线程池中的所有任务被允许运行的总最大时间, 在此时间后它们将被终止. **
 ```csharp
 TimeoutOption Timeout;
 ```
-**The default maximum amount of time a work in the pool is allowed to run before it is terminated.**
+**线程池中单个任务被允许运行的默认最大时间, 在此时间后它将被终止. **
 ```csharp
 TimeoutOption DefaultWorkTimeout;
 ```
-**After setting, it will be triggered regularly when the pool is in the running state.**
+**设置后, 当线程池处于运行状态时, 它将定期触发. **
 ```csharp
 RunningTimerOption RunningTimerOption;
 ```
-**The default callback function that is called when a work finishes execution.**
+**任务执行完毕后调用的默认回调函数. **
 ```csharp
 Action<ExecuteResult<object>> DefaultCallback;
 ```
-**Indicates whether the pool should begin in a suspended state.**
+**指示线程池是否应以挂起状态启动. **
 ```csharp
 bool StartSuspended;
 ```
-**FIFO or LIFO.**
+**先进先出 (FIFO) 或 后进先出 (LIFO). **
 ```csharp
 QueueType QueueType;
 ```
-**Determines whether to clear the result storage when the pool starts.**
+**决定线程池启动时是否清除结果存储. **
 ```csharp
 bool ClearResultStorageWhenPoolStart;
 ```
-**Determines whether to clear the records of failed work when the pool starts.**
+**决定线程池启动时是否清除失败任务的记录. **
 ```csharp
 bool ClearFailedWorkRecordWhenPoolStart;
 ```
-**A factory function that creates instances of `IStealablePriorityCollection<T>` of type `string`.**
+**创建类型为 `IStealablePriorityCollection<T>` 的 `string` 实例的工厂函数. **
 ```csharp
 Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```
-## Enums
+
+## 枚举
 ```csharp
 enum QueueType { FIFO, LIFO };
 ```
