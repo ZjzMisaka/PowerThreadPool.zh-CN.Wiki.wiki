@@ -1,10 +1,10 @@
 ## Properties
-**The amount of time a thread is kept alive after it finishes execution (ms).**  
-**If a new work is received within this time, the thread is reused; otherwise, it is destroyed.**  
+**线程在完成执行后保持活跃状态的时间 (毫秒).**  
+**如果在此时间内收到了新的任务, 则将重用该线程. 否则, 它将被销毁.**  
 ```csharp
 int KeepAliveTime;
 ```
-**The minimum number of threads that the thread pool should maintain at all times.**  
+**线程池应始终保持的最小线程数.**  
 ```csharp
 int MinThreads;
 ```
