@@ -1,108 +1,108 @@
-## Properties
+## 属性
 **PowerPoolOption**
 ```csharp
 PowerPoolOption PowerPoolOption;
 ```
-**Indicates whether to perform pool idle check**
+**指示是否执行池空闲检查**
 ```csharp
 bool EnablePoolIdleCheck;
 ```
-[Get only]  
-**Thread pool is running or not**
+[只读]  
+**线程池是否正在运行**
 ```csharp
 bool PoolRunning;
 ```
-[Get only]  
-**Thread pool is stopping (when user call Stop(...)) or not.**  
-**When thread pool idled, PoolStopping becomes false.**  
+[只读]  
+**线程池是否正在停止 (当用户调用 Stop(...) 时) . **  
+**当线程池空闲时, `PoolStopping` 变为 `false`. **
 ```csharp
 bool PoolStopping;
 ```
-[Get only]  
-**Idle worker count**
+[只读]  
+**空闲worker数**
 ```csharp
 int IdleWorkerCount;
 ```
-[Get only]  
-**Waiting work count**
+[只读]  
+**等待中的任务数量**
 ```csharp
 int WaitingWorkCount;
 ```
-[Get only]  
-**ID list of waiting works**
+[只读]  
+**等待中的任务 ID 列表**
 ```csharp
 IEnumerable<string> WaitingWorkList;
 ```
-[Get only]  
-**Failed work count**  
-Will be reset to zero when the thread pool starts again
+[只读]  
+**失败的任务数量**  
+当线程池重新启动时, 该值将重置为零
 ```csharp
 int FailedWorkCount;
 ```
-[Get only]  
-**ID list of failed works**  
-Will be cleared when the thread pool starts again
+[只读]  
+**失败的任务 ID 列表**  
+当线程池重新启动时, 该列表将被清空
 ```csharp
 IEnumerable<string> FailedWorkList;
 ```
-[Get only]  
-**Running worker count**
+[只读]  
+**正在运行的worker数**
 ```csharp
 int RunningWorkerCount;
 ```
-[Get only]  
-**Alive worker count**
+[只读]  
+**存活的worker数**
 ```csharp
 int AliveWorkerCount;
 ```
-[Get only]  
-**Long running worker count**
+[只读]  
+**长时间运行的worker数**
 ```csharp
 int LongRunningWorkerCount;
 ```
-[Get only]  
-**The total time spent in the queue (ms).**  
-Will be reset when the thread pool starts again.
+[只读]  
+**队列中的总等待时间 (毫秒) . **  
+当线程池重新启动时, 将重置该值. 
 ```csharp
 long TotalQueueTime;
 ```
-[Get only]  
-**The total time taken for execution (ms).**  
-Will be reset when the thread pool starts again.
+[只读]  
+**执行的总时间 (毫秒) . **  
+当线程池重新启动时, 将重置该值. 
 ```csharp
 long TotalExecuteTime;
 ```
-[Get only]  
-**The average time spent in the queue (ms).**  
-Will be reset when the thread pool starts again.
+[只读]  
+**平均队列等待时间 (毫秒) . **  
+当线程池重新启动时, 将重置该值. 
 ```csharp
 long AverageQueueTime;
 ```
-[Get only]  
-**The average time taken for execution (ms).**  
-Will be reset when the thread pool starts again.
+[只读]  
+**平均执行时间 (毫秒) . **  
+当线程池重新启动时, 将重置该值. 
 ```csharp
 long AverageExecuteTime;
 ```
-[Get only]  
-**The average elapsed time from start queue to finish (ms).**  
-Will be reset when the thread pool starts again.
+[只读]  
+**从进入队列到完成的平均总时间 (毫秒) . **  
+当线程池重新启动时, 将重置该值. 
 ```csharp
 long AverageElapsedTime;
 ```
-[Get only]  
-**The total elapsed time from start queue to finish (ms).**  
-Will be reset when the thread pool starts again.
+[只读]  
+**从进入队列到完成的总时间 (毫秒) . **  
+当线程池重新启动时, 将重置该值. 
 ```csharp
 long TotalElapsedTime;
 ```
-[Get only]  
-**Pool runtime duration.**  
-Will be reset when the thread pool starts again.  
+[只读]  
+**线程池的运行时长. **  
+当线程池重新启动时, 将重置该值.   
 ```csharp
 TimeSpan RuntimeDuration;
 ```
-## Events
+## 事件
 ```csharp
 event EventHandler<EventArgs> PoolStarted;
 ```
@@ -133,7 +133,7 @@ event EventHandler<WorkCanceledEventArgs> WorkCanceled;
 ```csharp
 event EventHandler<ErrorOccurredEventArgs> ErrorOccurred;
 ```
-## Methods
+## 函数
 **Read the [API Summary](API-Summary) here.**
 ### QueueWorkItem
 ```csharp
@@ -166,7 +166,7 @@ string QueueWorkItem<TResult>(Func<TResult> function, WorkOption option);
 string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, Action<ExcuteResult<TResult>> callBack = null);
 string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, WorkOption option);
 ```
-### Control
+### 控制
 ```csharp
 void PauseIfRequested();
 void StopIfRequested(Func<bool> beforeStop = null);
@@ -199,7 +199,7 @@ void Cancel();
 bool Cancel(string id);
 List<string> Cancel(IEnumerable<string> idList);
 ```
-### Group
+### 组
 ```csharp
 Group GetGroup(string groupName);
 IEnumerable<string> GetGroupMemberList(string groupName);
@@ -209,7 +209,7 @@ void SetGroupRelation(string parentGroup, string childGroup);
 bool RemoveGroupRelation(string parentGroup, string childGroup = null);
 void ResetGroupRelation();
 ```
-### Parallel
+### 并行执行
 ```csharp
 Group For(int start, int end, Action<int> body, int step = 1, string groupName = null);
 Group For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null);
@@ -217,7 +217,7 @@ Group For<TSource>(int start, int end, IList<TSource> source, Action<TSource, in
 Group ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null);
 Group ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null);
 ```
-### Other
+### 其他
 ```csharp
 void ClearResultStorage();
 void ClearResultStorage(string workID);
