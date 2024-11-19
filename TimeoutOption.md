@@ -1,9 +1,9 @@
-## Properties
-**The maximum amount of time (ms)**
+## 属性
+**最大时间 (毫秒)**
 ```csharp
 int Duration;
 ```
-**If forceStop is true, Thread.Interrupt() and Thread.Join() will be called.**
+**如果forceStop被设为true, Thread.Interrupt() 和 Thread.Join() 会被调用.**
 ```csharp
 bool ForceStop;
 ```
