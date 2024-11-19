@@ -1,18 +1,18 @@
-If WorkOption.Dependents is set, the work will not start until all dependent works have completed execution.  
+如果设置了 `WorkOption.Dependents`, 直到所有依赖的任务执行完毕, 该任务都不会开始. 
 
 ```csharp
 string id0 = powerPool.QueueWorkItem(() =>
 {
-    //Do something
+    // Do something
 });
 string id1 = powerPool.QueueWorkItem(() =>
 {
-    //Do something
+    // Do something
 });
 
 powerPool.QueueWorkItem(() =>
 {
-    //Do something
+    // Do something
 },
 new WorkOption()
 {
@@ -20,6 +20,6 @@ new WorkOption()
 });
 ```
 
-The thread pool will only save the information of works that have failed, and the record of failed works will be cleared when the thread pool enters the Idle state and is restarted, unless the `PowerPoolOption.ClearFailedWorkRecordWhenPoolStart` is set to false.  
-If a work begins execution when its dependent works may already be complete, normally, if the work it depends on fail to complete, then it should not be allowed to execute.  
-If `PowerPoolOption.ClearFailedWorkRecordWhenPoolStart` is true, to prevent the loss of failure informations leading to the thread pool erroneously allowing the work to start, one can use [PowerPool.EnablePoolIdleCheck](https://github.com/ZjzMisaka/PowerThreadPool/wiki/PowerPool) to temporarily halt the thread pool's idle check until this work has been added to the thread pool.  
+线程池只会保存失败任务的信息, 并且当线程池进入空闲状态并重新开始时, 失败任务的记录将被清除, 除非将 `PowerPoolOption.ClearFailedWorkRecordWhenPoolStart` 设置为 `false`.   
+通常情况下, 如果一个任务准备执行但是它依赖的任务未能完成, 则不应允许该任务执行.   
+如果 `PowerPoolOption.ClearFailedWorkRecordWhenPoolStart` 为 `true`, 为了防止由于失败信息的丢失导致线程池错误地允许任务开始, 可以使用 [PowerPool.EnablePoolIdleCheck](PowerPool#properties) 暂时停止线程池的空闲检查, 直到该任务被添加到线程池中.  
