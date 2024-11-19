@@ -1,5 +1,5 @@
-After setting [WorkOption.RetryOption](RetryOption), if a task throws an exception and fails to execute, it will be retried according to the settings.  
-You can configure the retry behavior (immediate retry or requeue), set the number of retries, or allow for unlimited retries (properties to stop retrying are provided in both callback and WorkEnded event parameters).  
+在设置了 [WorkOption.RetryOption](RetryOption) 后, 如果任务抛出异常并执行失败, 它将根据设置进行重试.   
+你可以配置重试行为 (立即重试或重新加入任务队列), 设置重试次数, 或允许无限重试 (在回调函数和 `WorkEnded` 事件参数中提供了停止重试的属性).  
 
 ```csharp
 powerPool.QueueWorkItem(() =>
