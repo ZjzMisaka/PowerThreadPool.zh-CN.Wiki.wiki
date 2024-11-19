@@ -1,22 +1,22 @@
-After setting [WorkOption.RunningTimerOption](RunningTimerOption), `Action<RunningTimerElapsedEventArgs> Elapsed` will occur when the interval elapses, but only if the thread pool is in the Running state.  
+在设置了 [WorkOption.RunningTimerOption](RunningTimerOption) 后, `Action<RunningTimerElapsedEventArgs> Elapsed` 会在时间间隔到期时触发, 但只有在线程池处于运行状态时才会发生. 
 
 ## RunningTimerElapsedEventArgs
 
-### Properties
+### 属性
 
-[Get only]  
-**The date/time when the System.Timers.Timer.Elapsed event was raised.**  
+[仅获取]  
+**System.Timers.Timer.Elapsed 事件被触发的日期/时间. **  
 ```csharp
 DateTime SignalTime;
 ```
 
-[Get only]  
-**Pool runtime duration.**  
+[仅获取]  
+**线程池的运行时长. **  
 ```csharp
 TimeSpan RuntimeDuration;
 ```
 
-## Sample
+## 示例
 
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption
@@ -25,10 +25,10 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption
     {
         Elapsed = (e) =>
         {
-            // Perform an action every 500ms
+            // 每500毫秒执行一次操作
 
-            // Access the signal time: e.SignalTime
-            // Access the runtime duration: e.RuntimeDuration
+            // 触发时间: e.SignalTime
+            // 运行时长: e.RuntimeDuration
         },
         Interval = 500,
     }
