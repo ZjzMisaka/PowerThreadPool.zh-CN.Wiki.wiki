@@ -1,24 +1,26 @@
-Group relation allows establishing parent-child relationships between groups. When performing operations on a parent group, the operations will also include the child groups.
+### 组关系
 
-### Setting Group Relations
-To set group relations, use the `SetGroupRelation` method. This method establishes a parent-child relationship between two groups.
+组关系允许在组之间建立父子关系. 在对父组进行操作时, 这些操作也会包括其子组. 
+
+### 设置组关系
+要设置组关系, 使用 `SetGroupRelation` 函数. 此函数在两个组之间建立父子关系. 
 ```csharp
-// Establishes GroupB as a child of GroupA
+// 将 GroupB 设置为 GroupA 的子组
 powerPool.SetGroupRelation("GroupA", "GroupB");
 ```
 
-### Removing Group Relations
-To remove group relations, use the `RemoveGroupRelation` method. This method can either remove a specific child group from a parent group or remove all child groups from a parent group.
+### 移除组关系
+要移除组关系, 可使用 `RemoveGroupRelation` 函数. 此函数可以将特定子组从父组中移除, 或者移除父组的所有子组. 
 ```csharp
-// Removes all child groups from GroupA
+// 移除 GroupA 的所有子组
 powerPool.RemoveGroupRelation("GroupA"); 
-// Removes GroupB from GroupA's child groups
+// 将 GroupB 从 GroupA 的子组中移除
 powerPool.RemoveGroupRelation("GroupA", "GroupB"); 
 ```
 
-### Resetting Group Relations
-To reset all group relations, use the `ResetGroupRelation` method. This method removes all existing parent-child relationships between groups.
+### 重置组关系
+要重置所有组关系, 使用 `ResetGroupRelation` 函数. 此函数移除组之间现有的所有父子关系. 
 ```csharp
-// Clears all group relations, resetting the structure to its initial state
+// 清除所有组关系, 将结构重置为初始状态
 powerPool.ResetGroupRelation();
 ```
