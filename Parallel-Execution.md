@@ -1,65 +1,65 @@
-Allows for the efficient execution of loops in parallel using multiple threads. This functionality supports both indexed loops (`For`) and collection-based loops (`ForEach`), enabling improved performance through concurrent work execution.
+允许使用多个线程并行高效的并行执行. 此功能支持索引循环 (`For`) 和基于集合的循环 (`ForEach`) ，通过并发执行提高性能。
 
 ## For
-`For` designed to execute a loop in parallel, iterating over a specified range of indices. It can handle different types of collections and provides flexibility with various overloads.
+`For` 设计用于并行执行循环, 在指定的索引范围内迭代. 它可以处理不同类型的集合, 且有各种灵活的重载.  
 
-### Overloads
+### 重载
 1. `For(int start, int end, Action<int> body, int step = 1, string groupName = null)`  
-    Executes a loop from `start` to `end` with the specified action to be performed on each index.  
+    执行从`start`到`end`的循环, 并对每个索引执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, (i) => DoSomething(i)).Wait();
     // Do something after loop
     ```
 2. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null)`  
-    Executes a loop over a collection from `start` to `end`, performing the specified action on each element.
+    在集合上执行从`start`到`end`的循环, 对每个元素执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, list, (item) => DoSomething(item)).Wait();
     // Do something after loop
     ```
 3. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)`  
-    Executes a loop over a collection from `start` to `end`, performing the specified action on each element and its index.
+    在集合上执行从`start`到`end`的循环，对每个元素及其索引执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, list, (item, i) => DoSomething(item, i)).Wait();
     // Do something after loop
     ```
 
-### Parameters
-- `start`: The start index of the loop.
-- `end`: The end index of the loop.
-- `source`: The source collection of elements to be processed in the loop.
-- `body`: The action to execute for each loop iteration, receiving an element from the source collection and the iteration index.
-- `step` (optional): The step value for each loop iteration. Default is 1.
-- `groupName` (optional): The optional name for the group. Default is null.
+### 参数
+- `start`: 循环的起始索引.
+- `end`: 循环的结束索引.
+- `source`: 循环中要处理的元素的源集合.
+- `body`: 每次循环迭代中执行的操作, 接收来自源集合的元素和迭代索引.  
+- `step` (可选): 每个循环迭代的步长值. 默认为1.
+- `groupName` (可选): 任务组的可选名称. 默认为null.
 
-### Returns
-- [Group object](Work-Group#group-control)
+### 返回值
+- [任务组对象](Work-Group#group-control)
 
 ## ForEach
-`ForEach` is designed to iterate over a collection in parallel, applying a specified action to each element. It is suitable for scenarios where the loop needs to process elements of a collection concurrently.
+`ForEach` 被设计用于并行迭代集合, 对每个元素应用指定的操作. 它适用于循环需要同时处理集合元素的场景.  
 
-### Overloads
+### 重载
 1. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)`  
-    Executes a loop over a collection, performing the specified action on each element.
+    在集合上执行一个循环, 对每个元素执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.ForEach(list, (item) => DoSomething(item)).Wait();
     // Do something after loop
     ```
 2. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)`  
-    Executes a loop over a collection, performing the specified action on each element and its index.
+    在集合上执行一个循环, 对每个元素及其索引执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.ForEach(list, (item, i) => DoSomething(item, i)).Wait();
     // Do something after loop
     ```
 
-### Parameters
-- `source`: The source collection of elements to be processed.
-- `body`: The action to execute for each element in the source collection and its index.
-- `groupName` (optional): The optional name for the group. Default is null.
+### 参数
+- `source`: 循环中要处理的元素的源集合.
+- `body`: 要对源集合中的每个元素及其索引执行的操作.
+- `groupName` (可选): 任务组的可选名称. 默认为null.
 
 ### Returns
-- [Group object](Work-Group#group-control)
+- [任务组对象](Work-Group#group-control)
