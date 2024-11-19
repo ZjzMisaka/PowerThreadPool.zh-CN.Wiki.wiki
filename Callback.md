@@ -1,18 +1,18 @@
-The callback feature allows to set callbacks for tasks using the parameters of QueueWorkItem or WorkOption. The default callback can be set using PowerPoolOption.DefaultCallback.  
-The callback returns an ExecuteResult<TResult> object with the following properties:
+回调功能允许使用QueueWorkItem或WorkOption的参数为任务设置回调. 默认回调可以使用 `PowerPoolOption.DefaultCallback`.  
+回调返回一个 `ExecuteResult<TResult>` 对象, 对象持有以下属性:
 
 ### properties
-**ID**: Represents the ID of the work.  
-**Result**: Represents the result of the work.  
-**Status**: Indicates whether the work succeeded or failed.  
-**Exception**: If the work failed, this property contains the associated exception.  
-**QueueDateTime**: Queue datetime.  
-**StartDateTime**: Start datetime.  
-**EndDateTime**: End datetime.  
-**RetryInfo**: Retry information.  
+**ID**: 任务ID.  
+**Result**: 任务结果.  
+**Status**: 表示任务的执行成功或者失败.  
+**Exception**: 如果任务执行失败, 则此属性会包含关联的异常.  
+**QueueDateTime**: 排队时间.  
+**StartDateTime**: 开始时间.  
+**EndDateTime**: 结束时间.  
+**RetryInfo**: 重试信息.  
 
-### Examples
-**Work callback**
+### 示例
+**任务回调**
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
@@ -27,7 +27,7 @@ powerPool.QueueWorkItem(() =>
 });
 ```
 
-**Default callback**
+**默认回调**
 ```csharp
 powerPool.PowerPoolOption = new PowerPoolOption()
 {
