@@ -13,8 +13,8 @@ bool EnablePoolIdleCheck;
 bool PoolRunning;
 ```
 [只读]  
-**线程池是否正在停止 (当用户调用 Stop(...) 时) . **  
-**当线程池空闲时, `PoolStopping` 变为 `false`. **
+**线程池是否正在停止 (当用户调用 Stop(...) 时) .**  
+**当线程池空闲时, `PoolStopping` 变为 `false`.**
 ```csharp
 bool PoolStopping;
 ```
@@ -61,43 +61,43 @@ int AliveWorkerCount;
 int LongRunningWorkerCount;
 ```
 [只读]  
-**队列中的总等待时间 (毫秒) . **  
+**队列中的总等待时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
 long TotalQueueTime;
 ```
 [只读]  
-**执行的总时间 (毫秒) . **  
+**执行的总时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
 long TotalExecuteTime;
 ```
 [只读]  
-**平均队列等待时间 (毫秒) . **  
+**平均队列等待时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
 long AverageQueueTime;
 ```
 [只读]  
-**平均执行时间 (毫秒) . **  
+**平均执行时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
 long AverageExecuteTime;
 ```
 [只读]  
-**从进入队列到完成的平均总时间 (毫秒) . **  
+**从进入队列到完成的平均总时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
 long AverageElapsedTime;
 ```
 [只读]  
-**从进入队列到完成的总时间 (毫秒) . **  
+**从进入队列到完成的总时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
 long TotalElapsedTime;
 ```
 [只读]  
-**线程池的运行时长. **  
+**线程池的运行时长.**  
 当线程池重新启动时, 将重置该值.   
 ```csharp
 TimeSpan RuntimeDuration;
