@@ -7,7 +7,7 @@ bool PoolRunning;
 ```
 
 [只读]  
-**线程池是否正在停止 (当用户调用 Stop(...) 时) **  
+**线程池是否正在停止 (当用户调用 Stop(...) 时)**  
 当线程池空闲时, `PoolStopping` 变为 `false`. 
 ```csharp
 bool PoolStopping;
