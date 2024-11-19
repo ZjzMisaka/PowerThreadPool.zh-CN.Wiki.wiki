@@ -12,7 +12,7 @@
 
 一个全面高效的无锁定线程池, 具有细粒度的工作控制, 灵活的并发和强大的错误处理, 以及可以处理各种类型任务的易于使用的API.  
 
-## Installation
+## 安装
 如果你想在你的项目中使用PowerThreadPool, 你可以 [直接从Nuget安装](https://www.nuget.org/packages/PowerThreadPool/).  
 支持: Net40+ | Net5.0+ | netstandard2.0+  
 
