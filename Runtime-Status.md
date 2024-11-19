@@ -1,96 +1,113 @@
-Many fields in the PowerPool class represent the current state of the thread pool, such as the number of active threads.
-[Get only]  
-**Thread pool is running or not**
+PowerPool 类中的许多字段表示线程池的当前状态, 例如活动线程的数量. 
+
+[只读]  
+**线程池是否正在运行**
 ```csharp
 bool PoolRunning;
 ```
-[Get only]  
-**Thread pool is stopping (when user call Stop(...)) or not.**  
-When thread pool idled, PoolStopping becomes false.  
+
+[只读]  
+**线程池是否正在停止（当用户调用 Stop(...) 时）**  
+当线程池空闲时, `PoolStopping` 变为 `false`. 
 ```csharp
 bool PoolStopping;
 ```
-[Get only]  
-**Idle worker count**
+
+[只读]  
+**空闲worker数量**
 ```csharp
 int IdleWorkerCount;
 ```
-[Get only]  
-**Waiting work count**
+
+[只读]  
+**等待中的任务数量**
 ```csharp
 int WaitingWorkCount;
 ```
-[Get only]  
-**ID list of waiting works**
+
+[只读]  
+**等待中的任务 ID 列表**
 ```csharp
 IEnumerable<string> WaitingWorkList;
 ```
-[Get only]  
-**Failed work count**  
-Will be reset to zero when the thread pool starts again
+
+[只读]  
+**失败的任务数量**  
+当线程池再次启动时, 该值将重置为零. 
 ```csharp
 int FailedWorkCount;
 ```
-[Get only]  
-**ID list of failed works**  
-Will be cleared when the thread pool starts again
+
+[只读]  
+**失败的任务 ID 列表**  
+当线程池再次启动时, 该列表将被清空. 
 ```csharp
 IEnumerable<string> FailedWorkList;
 ```
-[Get only]  
-**Running worker count**
+
+[只读]  
+**正在运行的worker数量**
 ```csharp
 int RunningWorkerCount;
 ```
-[Get only]  
-**Alive worker count**
+
+[只读]  
+**活跃的worker数量**
 ```csharp
 int AliveWorkerCount;
 ```
-[Get only]  
-**Long running worker count**
+
+[只读]  
+**长时间运行的worker数量**
 ```csharp
 int LongRunningWorkerCount;
 ```
-[Get only]  
-**The total time spent in the queue (ms).**  
-Will be reset when the thread pool starts again.
+
+[只读]  
+**队列中的总等待时间（毫秒）**  
+当线程池再次启动时, 该值将被重置. 
 ```csharp
 long TotalQueueTime;
 ```
-[Get only]  
-**The total time taken for execution (ms).**  
-Will be reset when the thread pool starts again.
+
+[只读]  
+**执行的总时间（毫秒）**  
+当线程池再次启动时, 该值将被重置. 
 ```csharp
 long TotalExecuteTime;
 ```
-[Get only]  
-**The average time spent in the queue (ms).**  
-Will be reset when the thread pool starts again.
+
+[只读]  
+**队列中的平均等待时间（毫秒）**  
+当线程池再次启动时, 该值将被重置. 
 ```csharp
 long AverageQueueTime;
 ```
-[Get only]  
-**The average time taken for execution (ms).**  
-Will be reset when the thread pool starts again.
+
+[只读]  
+**执行的平均时间（毫秒）**  
+当线程池再次启动时, 该值将被重置. 
 ```csharp
 long AverageExecuteTime;
 ```
-[Get only]  
-**The average elapsed time from start queue to finish (ms).**  
-Will be reset when the thread pool starts again.
+
+[只读]  
+**从开始排队到完成的平均时间（毫秒）**  
+当线程池再次启动时, 该值将被重置. 
 ```csharp
 long AverageElapsedTime;
 ```
-[Get only]  
-**The total elapsed time from start queue to finish (ms).**  
-Will be reset when the thread pool starts again.
+
+[只读]  
+**从开始排队到完成的总时间（毫秒）**  
+当线程池再次启动时, 该值将被重置. 
 ```csharp
 long TotalElapsedTime;
 ```
-[Get only]  
-**Pool runtime duration.**  
-Will be reset when the thread pool starts again.  
+
+[只读]  
+**线程池的运行时长**  
+当线程池再次启动时, 该值将被重置. 
 ```csharp
 TimeSpan RuntimeDuration;
 ```
