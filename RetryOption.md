@@ -1,18 +1,18 @@
-## Properties
-**ImmediateRetry or Requeue.**
+## 属性
+**ImmediateRetry (立即重试) or Requeue (重新排队).**
 ```csharp
 RetryBehavior RetryBehavior;
 ```
-**Unlimited or Limited.**
+**Unlimited (无限重试) or Limited (有限重试).**
 ```csharp
 RetryPolicy RetryPolicy;
 ```
-**Max retry count.**  
-**Enable if RetryPolicy is Limited.**
+**最大重试次数.**  
+**如果RetryPolicy为Limited则启用.**
 ```csharp
 int MaxRetryCount;
 ```
-## Enums
+## 枚举
 ```csharp
 enum RetryBehavior { ImmediateRetry, Requeue };
 ```
