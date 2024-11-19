@@ -1,54 +1,54 @@
-PowerThreadPool supports a variety of events, making it convenient to manage the entire thread pool or individual work items. Below is a detailed description of each event available in the PowerThreadPool.
+PowerThreadPool支持各种事件, 便于管理整个线程池或单个工作项. 下面是PowerThreadPool中每个可用事件的详细说明. 
 
-## Pool Events
+## 线程池事件
 ### PoolStarted
-This event is triggered when the thread pool is started.  
+此事件在线程池启动时触发.  
 ```csharp
 event EventHandler<EventArgs> PoolStarted;
 ```
 ### PoolIdled
-This event is fired when the thread pool becomes idle. It indicates that there are no active works and the pool is waiting for new work.  
+当线程池空闲时, 会触发此事件. 它表示没有活动的任务, 线程池正在等待新的任务.  
 ```csharp
 event EventHandler<PoolIdledEventArgs> PoolIdled;
 ```
 ### RunningWorkerCountChanged
-This event is fired when the running worker count changed.  
+当正在运行worker数量发生变化时, 会触发此事件.  
 ```csharp
 event EventHandler<RunningWorkerCountChangedEventArgs> RunningWorkerCountChanged;
 ```
 ### PoolTimedOut
-This event is raised when the thread pool times out.  
+当线程池超时时触发此事件.  
 ```csharp
 event EventHandler<EventArgs> PoolTimedOut;
 ```
-## Work Events
+## 任务事件
 ### WorkStarted
-This event occurs when a new work item begins execution in the thread pool.  
+当线程池中有新任务开始执行时触发此事件.  
 ```csharp
 event EventHandler<WorkStartedEventArgs> WorkStarted;
 ```
 ### WorkEnded
-This event is triggered when a work item completes its execution. It provides the result and information of the work item.  
+当任务完成执行时会触发此事件. 它提供了任务的执行结果和信息.  
 ```csharp
 event EventHandler<WorkEndedEventArgs> WorkEnded;
 ```
 ### WorkTimedOut
-This event is fired when a work item times out.  
+当任务超时时触发此事件.  
 ```csharp
 event EventHandler<WorkTimedOutEventArgs> WorkTimedOut;
 ```
 ### WorkStopped
-This event occurs when a work item is stopped before completion. It can be used to handle cases where works need to be terminated.  
+当任务在完成之前停止时触发此事件. 它可用于处理需要终止任务的情况.  
 ```csharp
 event EventHandler<WorkStoppedEventArgs> WorkStopped;
 ```
 ### WorkCanceled
-This event is triggered when a work item is canceled before executing.  
+当任务在执行之前被取消时触发此事件.  
 ```csharp
 event EventHandler<WorkCanceledEventArgs> WorkCanceled;
 ```
 ### ErrorOccurred
-This event is raised when an error occurs within the thread pool or during the execution of a work item. It provides details about the error.  
+当线程池内或工作项执行过程中发生错误时触发此事件. 它提供了有关错误的详细信息.  
 ```csharp
 event EventHandler<ErrorOccurredEventArgs> ErrorOccurred;
 ```
