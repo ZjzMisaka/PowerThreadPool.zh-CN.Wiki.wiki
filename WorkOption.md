@@ -1,45 +1,45 @@
-## Properties
-**The custom work ID. If set to null, the thread pool will use a Guid as the work ID.**
+## 属性
+**自定义的任务ID.如果设为null, 线程池将使用Guid作为任务ID.**
 ```csharp
 string CustomWorkID;
 ```
-**The group name of the work.**
+**任务的组名.**
 ```csharp
 string Group;
 ```
-**The maximum amount of time the work is allowed to run before it is terminated.**
+**任务允许运行的最长时间, 超过此时间将被终止.**
 ```csharp
 TimeoutOption Timeout;
 ```
-**The callback function that is called when the work finishes execution.**
+**任务完成执行时调用的回调函数.**
 ```csharp
 Action<ExecuteResult<TResult>> Callback;
 ```
-**The priority level of the work. Higher priority works are executed before lower priority works.**
+**任务的优先级.优先级较高的任务会在优先级较低的任务之前执行.**
 ```csharp
 int WorkPriority;
 ```
-**Specifies the scheduling priority of a System.Threading.Thread.**
+**指定 `System.Threading.Thread` 的调度优先级.**
 ```csharp
 ThreadPriority ThreadPriority;
 ```
-**Get/Set backgroundness of thread in thread pool.**
+**获取/设置线程池中线程的后台运行状态.**
 ```csharp
 bool IsBackground;
 ```
-**A set of works that this work depends on. This work will not start until all dependent works have completed execution.**
+**此任务依赖的一组任务.在所有依赖的任务执行完成之前, 此任务不会开始.**
 ```csharp
 ConcurrentSet<string> Dependents;
 ```
-**Is [long running work](Thread-Pool-Sizing#thread-starvation).**
+**是否为[长时间运行的任务](Thread-Pool-Sizing#thread-starvation).**
 ```csharp
 bool LongRunning;
 ```
-**Retry the work if execute failed.**
+**如果执行失败, 是否重试该任务.**
 ```csharp
 RetryOption RetryOption;
 ```
-**Should storage the work result.**
+**是否存储任务结果.**
 ```csharp
 bool StorageResult;
 ```
