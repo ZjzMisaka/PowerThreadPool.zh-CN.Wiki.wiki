@@ -1,26 +1,28 @@
-## Quick Start
+## 快速开始
 
-### Summary
+### 摘要
+
 **Pause(...)**  
-Pause the pool or works, `work id(s)` can be used as a parameter.  
+暂停线程池或任务, 可以使用 `work id(s)` 作为参数.   
 **Resume(...)**  
-Resume the pool or works, `work id(s)` can be used as a parameter.  
+恢复线程池或任务, 可以使用 `work id(s)` 作为参数.   
 **Stop(...)**  
-Stop the pool or works, `work id(s)` and `force stop flag` can be used as parameters.  
+停止线程池或任务, 可以使用 `work id(s)` 和 `强制停止标志` 作为参数.   
 **Wait\[Async\](...)**  
-Block and wait for the pool or works to complete, `work id(s)` can be used as a parameter.  
+阻塞并等待线程池或任务完成, 可以使用 `work id(s)` 作为参数.   
 **Fetch\[Async\](...)**  
-Block and get the result of work, `work id(s)` or `predicate function` and `remove result from storage after fetch flag` can be used as parameters.  
+阻塞并获取任务结果, 可以使用 `work id(s)` 或 `谓词函数` 以及 `获取后从存储中移除结果标志` 作为参数.   
 **Cancel(...)**  
-Cancel the works which hasn't been started, `work id(s)` can be used as a parameter.  
+取消尚未开始的任务, 可以使用 `work id(s)` 作为参数.   
 **PauseIfRequested()**  
-Insert a pause point into the work logic.  
+在任务逻辑中插入一个暂停点.   
 **StopIfRequested(...)**  
-Insert a stop point into the work logic, `function that is executed before the stop process` can be used as a parameter.  
+在任务逻辑中插入一个停止点, 可以使用 `在停止过程前执行的函数` 作为参数.   
 **CheckIfRequestedStop()**  
-Insert a check point into the work logic to see if a stop has been requested by calling Stop(...).  
+在任务逻辑中插入一个检查点, 查看是否通过调用 Stop(...) 请求了停止. 
 
-### Example Code
+### 示例代码
+
 ```csharp
 PowerPool powerPool = new PowerPool();
 
@@ -33,7 +35,7 @@ string id0 = powerPool.QueueWorkItem(() =>
         {
             return true;
         }
-        // Do something
+        // 执行一些操作
     }
 });
 Task<ExecuteResult<bool>> resultTask = powerPool.FetchAsync<bool>(id0);
@@ -49,7 +51,7 @@ string id1 = powerPool.QueueWorkItem(() =>
     {
         powerPool.PauseIfRequested();
         powerPool.StopIfRequested();
-        // Do something
+        // 执行一些操作
     }
 });
 powerPool.Pause(id1);
@@ -59,22 +61,24 @@ powerPool.Wait(id1);
 ```
 
 ----------------------------------------------------
-## Detailed Explanations  
+## 详细说明  
 
-### Pause Resume Stop
-Due to the unpredictable behavior caused by Thread.Abort, Thread.Suspend and Thread.Resume, they have been deprecated in newer .NET versions, therefore the PowerThreadPool library also does not use these API to control a thread.  
-PowerThreadPool encapsulates operations of `CancellationTokenSource` and `ManualResetEvent`, implementing cooperative thread pool and work control.  
+### 暂停 恢复 停止
 
-#### Cooperative control
-`PauseIfRequested()`, `StopIfRequested(...)`, or `CheckIfRequestedStop()` can be inserted into work logic (for example, in loops or at nodes of time-consuming logic) to manage execution flow. When Pause, Resume, or Stop functions are called, the logic will pause, resume, or stop at the desired position. Specifying the work ID as the argument for these functions ensures that other works are not affected.   
-- **PauseIfRequested()**: Call this function inside the work logic where you want to pause when user call Pause(...)
-- **StopIfRequested(Func\<bool\> beforeStop = null)**: Call this function inside the work logic where you want to stop when user call Stop(...)  
-To exit the logic, the function will throw a `PowerThreadPool.Exceptions.WorkStopException`. WorkStopException is only used to stop the work, do not catch it because PowerThreadPool will handle it.  
-If you want to do something before stop (for example, if you have some unmanaged resources that need to be released before exiting) or prevent stopping in some case, it is recommended to use param `beforeStop`.  
-If you do not want to exit the logic in this way , it is you can also use `CheckIfRequestedStop`.  
-- **CheckIfRequestedStop()**: Call this function inside the work logic where you want to check if requested stop (if user call Stop(...))  
-When returning true, you can perform some pre operations (such as releasing unmanaged resources) and then safely exit the logic. You can even choose to ignore the stop request depending on the situation.  
-Stopping the work in this manner will not trigger the `WorkStopped` event, but will instead be regarded as the work having been completed normally.
+由于 `Thread.Abort`、`Thread.Suspend` 和 `Thread.Resume` 可能导致不可预测的行为, 它们在较新的 .NET 版本中已被弃用, 因此 PowerThreadPool 库也不使用这些 API 来控制线程.   
+PowerThreadPool 封装了 `CancellationTokenSource` 和 `ManualResetEvent` 的操作, 提供了协作的线程池和任务控制. 
+
+#### 协作控制
+
+可以在任务逻辑中插入 `PauseIfRequested()`、`StopIfRequested(...)` 或 `CheckIfRequestedStop()` (例如在循环或耗时逻辑的节点中), 以管理执行流程. 当调用 Pause、Resume 或 Stop 函数时, 逻辑将在预期位置暂停、恢复或停止. 使用任务 ID 作为这些函数的参数可以确保其他任务不受影响.   
+- **PauseIfRequested()**：在任务逻辑中调用此函数, 当用户调用 Pause(...) 时, 任务将在此处暂停.   
+- **StopIfRequested(Func\<bool\> beforeStop = null)**：在任务逻辑中调用此函数, 当用户调用 Stop(...) 时, 任务将在此处停止.   
+  为了退出逻辑, 该函数将抛出 `PowerThreadPool.Exceptions.WorkStopException`. `WorkStopException` 仅用于停止任务, 不要捕获它, 因为 PowerThreadPool 会处理它.   
+  如果你希望在停止之前执行某些操作 (例如释放一些非托管资源)或在某些情况下阻止停止, 建议使用参数 `beforeStop`.   
+  如果不希望以这种方式退出逻辑, 也可以使用 `CheckIfRequestedStop`.   
+- **CheckIfRequestedStop()**：在任务逻辑中调用此函数, 以检查是否已请求停止 (如果用户调用了 Stop(...)).   
+  当返回 true 时, 你可以执行一些预处理操作 (如释放非托管资源), 然后安全地退出逻辑. 根据情况, 你甚至可以选择忽略停止请求.   
+  以这种方式停止任务不会触发 `WorkStopped` 事件, 而是被视为任务已正常完成. 
 
 ```csharp
 string workID = powerPool.QueueWorkItem(() =>
@@ -83,10 +87,11 @@ string workID = powerPool.QueueWorkItem(() =>
     {
         powerPool.PauseIfRequested();
         powerPool.StopIfRequested();
-        // Do something
+        // 执行一些操作
     }
 });
 ```
+
 ```csharp
 string workID = powerPool.QueueWorkItem(() =>
 {
@@ -95,8 +100,8 @@ string workID = powerPool.QueueWorkItem(() =>
         powerPool.PauseIfRequested();
         powerPool.StopIfRequested(() =>
         {
-            // Do something before return
-            if (/* You want to continue stopping */)
+            // 在返回前执行一些操作
+            if (/* 你希望继续停止 */)
             {
                 return true;
             }
@@ -105,10 +110,11 @@ string workID = powerPool.QueueWorkItem(() =>
                 return false;
             }
         });
-        // Do something
+        // 执行一些操作
     }
 });
 ```
+
 ```csharp
 string workID = powerPool.QueueWorkItem(() =>
 {
@@ -116,13 +122,14 @@ string workID = powerPool.QueueWorkItem(() =>
     {
         if (powerPool.CheckIfRequestedStop())
         {
-            // Do something before return
+            // 在返回前执行一些操作
             return;
         }
-        // Do something
+        // 执行一些操作
     }
 });
 ```
+
 ```csharp
 powerPool.Pause();
 powerPool.Pause(workID);
@@ -135,81 +142,93 @@ powerPool.Stop(workID);
 powerPool.Stop(workIDList);
 ```
 
-#### Force Stop
-When the `Stop` function accepts a boolean argument (i.e., forceStop) as true, it can stop the thread even if `StopIfRequested(...)` is not inserted into the work logic, because the `Thread.Interrupt()` will be called. The thread pool will immediately terminate the thread after catching a ThreadInterruptedException.  
-Although this approach is safer than Thread.Abort, from the perspective of the business logic, it can still potentially lead to unpredictable results and cannot guarantee the time consumption of exiting the thread, therefore you should **avoid using force stop** as much as possible.  
-The threads stopped in this way will be destroyed and not preserved.  
+#### 强制停止
+
+当 `Stop` 函数接受布尔参数 (即 `forceStop`)为 true 时, 即使任务逻辑中未插入 `StopIfRequested(...)`, 它也可以停止线程, 因为将调用 `Thread.Interrupt()`. 线程池将在捕获 ThreadInterruptedException 后立即终止线程.   
+虽然这种方式比 `Thread.Abort` 更安全, 但从业务逻辑的角度来看, 它仍可能导致不可预知的结果, 且无法保证退出线程所需的时间, 因此应尽量**避免使用强制停止**.   
+以这种方式停止的线程将被销毁, 不会被保留. 
 
 ```csharp
 string workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
-        // Do something
+        // 执行一些操作
     }
 });
 ```
+
 ```csharp
 powerPool.Stop(true);
 powerPool.Stop(workID, true);
 powerPool.Stop(workIDList, true);
 ```
 
-### Wait
-The calling thread can be blocked until all of the works terminate.  
-The work ID can be used as the argument for the Wait, ensuring that other works are not affected.  
-The asynchronous counterpart to `Wait` is `WaitAsync`.  
+### 等待
+
+调用线程可以被阻塞, 直到所有任务终止.   
+可以使用任务 ID 作为 Wait 的参数, 确保其他任务不受影响.   
+`Wait` 的异步版本是 `WaitAsync`. 
+
 ```csharp
 powerPool.Wait();
 powerPool.Wait(workID);
 powerPool.Wait(workIDList);
 ```
 
-### Fetch
-The `Fetch` function can be used to get the result of work. After calling, the [ExecuteResult](ExecuteResult) will be returned upon completion of the work.  
+### 获取结果
 
-#### Fetch by work id(s)
-A `workID` or `workIDList` parameter is required.  
-Typically, the `Fetch` function is used to get the result of work that has either not started or is currently in progress.  
-This function is blocking, meaning that it will halt the execution of the calling thread until the specified work items are completed and their results are returned.  
-For non-blocking behavior, the `FetchAsync` function can be used. This function allows the result of the work to be obtained asynchronously, without interrupting the execution of the calling thread.  
+`Fetch` 函数用于获取任务的结果. 调用后, 将在任务完成时返回 [ExecuteResult](ExecuteResult).   
 
-#### Fetch by predicate function
-A `predicate function` parameter is required. 
-It will search for a collection of matching results from the already existing results based on the predicate function. The predicate function is a function that takes an `ExecuteResult<TResult>` as a parameter and returns a `bool` value, similar to `Where` in LINQ.  
-Since it filters from pre-existing results, it will not cause blocking, and therefore, there is no asynchronous version.  
+#### 通过任务 ID 获取结果
 
-The asynchronous counterpart to `Fetch` is `FetchAsync`.  
+需要 `workID` 或 `workIDList` 作为参数.   
+通常, `Fetch` 函数用于获取尚未开始或正在进行中的任务的结果.   
+此函数是阻塞的, 意味着它将暂停调用线程的执行, 直到指定的任务完成并返回结果.   
+对于非阻塞行为, 可以使用 `FetchAsync` 函数. 此函数允许异步获取任务的结果, 而不会中断调用线程的执行. 
+
+#### 通过谓词函数获取结果
+
+需要 `谓词函数` 作为参数.   
+它将根据谓词函数从现有结果中搜索匹配的结果集合. 谓词函数是一个接受 `ExecuteResult<TResult>` 作为参数并返回 `bool` 值的函数, 类似于 LINQ 中的 `Where`.   
+由于它从已有结果中筛选, 因此不会导致阻塞, 因此没有异步版本. 
+
+`Fetch` 的异步版本是 `FetchAsync`. 
+
 ```csharp
 powerPool.Fetch(workID);
 powerPool.Fetch(workIDList);
 powerPool.Fetch<int>(x => x.Result >= 3);
 ```
 
-#### Get results of completed work
-By default, to prevent memory overflow, the thread pool does not store the results of work executions. If you wish to retain the results of completed work, you should set the `WorkOption.ShouldStoreResult` to true, which instructs the thread pool to save the results after work completion.  
+#### 获取已完成任务的结果
 
-#### Clear the saved execution results
-There are three ways to clear saved execution results.  
-- Set `PowerPoolOption.ClearResultStorageWhenPoolStart` to true. This will clear the saved execution results when the thread pool enters the running state again.  
+默认情况下, 为了防止内存溢出, 线程池不存储任务执行结果. 如果你希望保留已完成任务的结果, 应将 `WorkOption.ShouldStoreResult` 设置为 true, 这会指示线程池在任务完成后保存结果. 
+
+#### 清除已保存的执行结果
+
+有三种方式可以清除已保存的执行结果：  
+- 将 `PowerPoolOption.ClearResultStorageWhenPoolStart` 设置为 true. 这将在线程池重新进入运行状态时清除已保存的执行结果.   
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
 ```
-- Set the optional parameter to true (`Fetch(workID, true)`), then the execution result of the work corresponding to the workID will be cleared when `Fetch` is called.  
+- 将可选参数设置为 true (`Fetch(workID, true)`), 然后在调用 `Fetch` 时, 任务 ID 对应的执行结果将被清除.   
 ```csharp
 powerPool.Fetch(workID, true);
 powerPool.Fetch(workIDList, true);
 ```
-- Call `PowerPool.ClearResultStorage(...)` directly.  
+- 直接调用 `PowerPool.ClearResultStorage(...)`.   
 ```csharp
 powerPool.ClearResultStorage();
 powerPool.ClearResultStorage(workID);
 powerPool.ClearResultStorage(workIDList);
 ```
 
-### Cancel
-The `Cancel` function can be used to cancel the works which hasn't been started.  
-The work ID can be used as the argument for the Cancel, ensuring that other works are not affected.  
+### 取消
+
+`Cancel` 函数用于取消尚未开始的任务.   
+可以使用任务 ID 作为 Cancel 的参数, 确保其他任务不受影响. 
+
 ```csharp
 powerPool.Cancel();
 powerPool.Cancel(workID);
