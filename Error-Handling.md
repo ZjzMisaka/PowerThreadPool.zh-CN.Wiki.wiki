@@ -1,6 +1,6 @@
-If a work throws an exception and fails to execute, the thrown exception will be recorded. This information can be accessed in callbacks or in WorkEnded and ErrorOccurred event.  
+如果任务抛出异常并执行失败, 抛出的异常将被记录下来. 这些信息可以在回调函数或 `WorkEnded` 和 `ErrorOccurred` 事件中访问. 
 
-**callbacks**
+### 回调函数
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
@@ -13,8 +13,10 @@ powerPool.QueueWorkItem(() =>
     }
 });
 ```
-**WorkEnded event**  
-Will be invoked after the work has been executed. The event parameters include the information of exception thrown during the execution of the work logic.  
+
+### `WorkEnded` 事件
+该事件会在任务执行完毕后触发. 事件参数包括任务逻辑执行过程中抛出的异常信息. 
+
 ```csharp
 powerPool.WorkEnded += (s, e) =>
 {
@@ -24,9 +26,11 @@ powerPool.WorkEnded += (s, e) =>
     }
 };
 ```
-**ErrorOccurred event**  
-Will be invoked after any exception is thrown in the work logic, callbacks, or events (except `ErrorOccurred` itself). The event parameters include the information of thrown exception.  
-Just as there is no "recycle bin for the recycle bin", users must catch exceptions thrown in `ErrorOccurred` themselves. Otherwise, the thread pool will **crash**.  
+
+### `ErrorOccurred` 事件
+该事件会在任务逻辑、回调函数或事件（除了 `ErrorOccurred` 本身）中抛出任何异常后触发. 事件参数包括抛出异常的信息.   
+正如 "没有回收站的回收站" , 用户必须自行捕获 `ErrorOccurred` 中抛出的异常, 否则线程池将会**崩溃**. 
+
 ```csharp
 powerPool.ErrorOccurred += (s, e) =>
 {
@@ -36,7 +40,8 @@ powerPool.ErrorOccurred += (s, e) =>
     }
 };
 ```
-**ErrorFrom**
+
+### `ErrorFrom` 枚举
 ```csharp
 enum ErrorFrom
 {
