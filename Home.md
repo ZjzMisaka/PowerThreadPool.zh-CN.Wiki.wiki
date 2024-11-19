@@ -8,14 +8,14 @@
 ![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/ZjzMisaka/PowerThreadPool/test.yml?style=for-the-badge)
 ![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)
 
-An comprehensive and efficient lock-free thread pool with granular work control, flexible concurrency, and robust error handling, alongside an easy-to-use API for diverse work submissions.  
+一个全面高效的无锁定线程池, 具有细粒度的工作控制, 灵活的并发和强大的错误处理, 以及可以处理各种类型任务的易于使用的API.  
 
 ## Installation
-If you want to include PowerThreadPool in your project, you can [install it directly from NuGet](https://www.nuget.org/packages/PowerThreadPool/).  
-Support: Net40+ | Net5.0+ | netstandard2.0+  
+如果你想在你的项目中使用PowerThreadPool, 你可以 [直接从Nuget安装](https://www.nuget.org/packages/PowerThreadPool/).  
+支持: Net40+ | Net5.0+ | netstandard2.0+  
 
-## Getting started
-### Simple example: run a work
+## 入门
+### 简单实例: 运行一个任务
 ```csharp
 PowerPool powerPool = new PowerPool();
 powerPool.QueueWorkItem(() => 
@@ -24,7 +24,7 @@ powerPool.QueueWorkItem(() =>
 });
 ```
 
-### With callback
+### 使用回调
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { /* Some options */ });
 powerPool.QueueWorkItem(() => 
@@ -37,7 +37,7 @@ powerPool.QueueWorkItem(() =>
 });
 ```
 
-### With option
+### 使用配置选项
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { /* Some options */ });
 powerPool.QueueWorkItem(() => 
@@ -50,7 +50,7 @@ powerPool.QueueWorkItem(() =>
 });
 ```
 
-### Reference
+### 参考
 ``` csharp
 string QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
 string QueueWorkItem(Action action, *);
@@ -59,8 +59,8 @@ string QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param
 string QueueWorkItem<TResult>(Func<TResult> function, *);
 string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
 ```
-- Asterisk (*) denotes an optional parameter, either a WorkOption or a delegate (`Action<ExecuteResult<object>>` or `Action<ExecuteResult<TResult>>`), depending on whether the first parameter is an Action or a Func. 
-- In places where you see ellipses (...), you can provide up to five generic type parameters. 
+- 星号 (*) 表示可选参数，可以是WorkOption或委托 (`Action<ExecuteResult<object>>` or `Action<ExecuteResult<TResult>>`), 取决于第一个参数是Action还是Func. 
+- 在省略号 (…) 处, 最多可以提供五个泛型参数. 
 
-## More
-[Testing And Performance Analysis](Testing-And-Performance-Analysis) | [Feature Comparison](Feature-Comparison)
+## 更多
+[测试和性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison)
