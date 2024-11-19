@@ -1,45 +1,45 @@
 ## 属性
-**线程池可支持的最大线程数. **
+**线程池可支持的最大线程数.**
 ```csharp
 int MaxThreads;
 ```
-**线程池中销毁线程的选项. **
+**线程池中销毁线程的选项.**
 ```csharp
 DestroyThreadOption DestroyThreadOption;
 ```
-**线程池中的所有任务被允许运行的总最大时间, 在此时间后它们将被终止. **
+**线程池中的所有任务被允许运行的总最大时间, 在此时间后它们将被终止.**
 ```csharp
 TimeoutOption Timeout;
 ```
-**线程池中单个任务被允许运行的默认最大时间, 在此时间后它将被终止. **
+**线程池中单个任务被允许运行的默认最大时间, 在此时间后它将被终止.**
 ```csharp
 TimeoutOption DefaultWorkTimeout;
 ```
-**设置后, 当线程池处于运行状态时, 它将定期触发. **
+**设置后, 当线程池处于运行状态时, 它将定期触发.**
 ```csharp
 RunningTimerOption RunningTimerOption;
 ```
-**任务执行完毕后调用的默认回调函数. **
+**任务执行完毕后调用的默认回调函数.**
 ```csharp
 Action<ExecuteResult<object>> DefaultCallback;
 ```
-**指示线程池是否应以挂起状态启动. **
+**指示线程池是否应以挂起状态启动.**
 ```csharp
 bool StartSuspended;
 ```
-**先进先出 (FIFO) 或 后进先出 (LIFO). **
+**先进先出 (FIFO) 或 后进先出 (LIFO).**
 ```csharp
 QueueType QueueType;
 ```
-**决定线程池启动时是否清除结果存储. **
+**决定线程池启动时是否清除结果存储.**
 ```csharp
 bool ClearResultStorageWhenPoolStart;
 ```
-**决定线程池启动时是否清除失败任务的记录. **
+**决定线程池启动时是否清除失败任务的记录.**
 ```csharp
 bool ClearFailedWorkRecordWhenPoolStart;
 ```
-**创建类型为 `IStealablePriorityCollection<T>` 的 `string` 泛型实例的工厂函数. **
+**创建类型为 `IStealablePriorityCollection<T>` 的 `string` 泛型实例的工厂函数.**
 ```csharp
 Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```
