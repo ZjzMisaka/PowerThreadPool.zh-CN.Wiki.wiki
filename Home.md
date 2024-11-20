@@ -15,7 +15,7 @@
 支持: Net40+ | Net5.0+ | netstandard2.0+  
 
 ## 入门
-### 简单实例: 运行一个任务
+### 简单示例: 执行一个任务
 ```csharp
 PowerPool powerPool = new PowerPool();
 powerPool.QueueWorkItem(() => 
