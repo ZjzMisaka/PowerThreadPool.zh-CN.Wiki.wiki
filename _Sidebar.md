@@ -36,13 +36,13 @@
 - [PowerPool](PowerPool)  
 
 **返回值**
-- [ExecuteResult](ExecuteResult)  
-- [RetryInfo](RetryInfo)  
+- [ExecuteResult (执行结果)](ExecuteResult)  
+- [RetryInfo (重试信息)](RetryInfo)  
 
 **配置**
-- [PowerPoolOption](PowerPoolOption)  
-- [DestroyThreadOption](DestroyThreadOption)  
-- [WorkOption](WorkOption)  
-- [TimeoutOption](TimeoutOption)  
-- [RetryOption](RetryOption)  
-- [RunningTimerOption](RunningTimerOption)  
+- [PowerPoolOption (线程池配置)](PowerPoolOption)  
+- [DestroyThreadOption (线程销毁配置)](DestroyThreadOption)  
+- [WorkOption (任务配置)](WorkOption)  
+- [TimeoutOption (超时配置)](TimeoutOption)  
+- [RetryOption (重试配置)](RetryOption)  
+- [RunningTimerOption (运行计时器配置)](RunningTimerOption)  
