@@ -1,7 +1,7 @@
 线程池的线程数会根据线程池的工作负载进行动态调整.  
 
 ### 最大线程数 
-最大线程数可以通过`PowerPoolOption.MaxThreads`设置 (默认值是处理器核心数 * 2), 此时， 线程池维护的线程数将稳定在此计数， 除非设置了 [DestroyThreadOption](DestroyThreadOption) 属性.
+最大线程数可以通过`PowerPoolOption.MaxThreads`设置 (默认值是处理器核心数 * 2), 此时, 线程池维护的线程数将稳定在此计数, 除非设置了 [DestroyThreadOption](DestroyThreadOption) 属性.
 
 ```csharp
 // MaxThreads == the number of processor cores * 2
