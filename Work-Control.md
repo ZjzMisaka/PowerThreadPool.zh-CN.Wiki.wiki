@@ -212,7 +212,7 @@ powerPool.Fetch<int>(x => x.Result >= 3);
 ```csharp
 PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
 ```
-- 将可选参数设置为 true (`Fetch(workID, true)`), 然后在调用 `Fetch` 时, 任务 ID 对应的执行结果将被清除.   
+- 将 `Fetch` 函数的可选参数设置为 true (`Fetch(workID, true)`), 这样在调用 `Fetch` 时, 任务 ID 对应的执行结果将被清除.   
 ```csharp
 powerPool.Fetch(workID, true);
 powerPool.Fetch(workIDList, true);
