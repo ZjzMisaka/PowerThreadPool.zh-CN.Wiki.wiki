@@ -16,7 +16,7 @@ PowerPool powerPool = new PowerPool(new PowerPoolOption()
 ```
 
 ### 自动销毁空闲线程
-设置`DestroyThreadOption后, 线程池中的初始线程数将被设置为DestroyThreadOption.MinThreads. 当所有线程都很忙并且添加了一个新任务时, 新的线程将被创建, 直到线程数量达到PowerPoolOption.MaxThreads.  
+设置`DestroyThreadOption`后, 线程池中的初始线程数将被设置为`DestroyThreadOption.MinThreads`. 当所有线程都很忙并且添加了一个新任务时, 新的线程将被创建, 直到线程数量达到`PowerPoolOption.MaxThreads`.  
 
 当线程变为空闲状态时, 它将保持空闲状态并等待新的工作, 直到等待时间超过`DestroyThreadOption.KeepAliveTime`. 在此之后, 除非当前线程数等于`DestroyThreadOption.MinThreads`, 否则线程将被销毁释放.  
 
