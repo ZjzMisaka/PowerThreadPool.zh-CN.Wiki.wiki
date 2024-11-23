@@ -1,4 +1,4 @@
-可以使用 [WorkOption.Group](WorkOption) 为任务设置一个组.   
+可以使用 [`WorkOption.Group`](WorkOption) 为任务设置一个组.   
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
