@@ -27,7 +27,7 @@ string Name;
 ### 组控制
 组对象具有以下用于组控制的功能, 类似于 [线程池和任务控制](Work-Control).   
 
-|名称|摘要|返回结果|
+|名称|简介|返回值|
 |---|---|---|
 |Add(string workID)|将任务添加到组. |如果任务不存在, 则返回 `false`. <br />修改 `WorkOption.Group`. |
 |Remove(string workID)|从组中移除任务. |如果任务不存在, 或者任务不属于该组, 则返回 `false`. |
