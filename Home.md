@@ -63,4 +63,4 @@ string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, 
 - 在省略号 (…) 处, 最多可以提供五个泛型参数. 
 
 ## 更多
-[测试和性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison)
+[测试与性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison)
