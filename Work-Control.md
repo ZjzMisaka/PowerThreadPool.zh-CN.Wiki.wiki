@@ -100,7 +100,7 @@ string workID = powerPool.QueueWorkItem(() =>
         powerPool.PauseIfRequested();
         powerPool.StopIfRequested(() =>
         {
-            // 在返回前执行一些操作
+            // Do something before return
             if (/* 你希望继续停止 */)
             {
                 return true;
