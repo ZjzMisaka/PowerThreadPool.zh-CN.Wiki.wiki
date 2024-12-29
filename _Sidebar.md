@@ -22,7 +22,7 @@
 - [任务超时 | 累积任务超时](Timeout)
 - [任务依赖](Work-Dependency)
 - [任务组](Work-Group)
-    - [组控制](Work-Group#group-control)
+    - [组控制](Work-Group#组控制)
     - [组关系](Group-Relation)
 - [事件](Events)
 - [运行时状态](Runtime-Status)
