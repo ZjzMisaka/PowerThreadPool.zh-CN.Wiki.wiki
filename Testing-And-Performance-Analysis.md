@@ -25,7 +25,3 @@ BenchmarkDotNet v0.14.0, Windows 10 (10.0.19045.3570/22H2/2022Update)
 | TestDotnetThreadPool | 2.008 ms | 0.0322 ms | 0.0301 ms |        - |       - |   31.44 KB |
 | TestSmartThreadPool  | 3.540 ms | 0.0107 ms | 0.0095 ms |  50.7813 | 23.4375 |  554.73 KB |
 | TestPowerThreadPool  | 3.629 ms | 0.0116 ms | 0.0102 ms | 105.4688 | 70.3125 | 1107.82 KB |
-
-- .NET线程池具有最快的平均执行时间
-- SmartThreadPool显示出相当的性能. 尽管比PowerThreadPool略快.
-- PowerThreadPool提供的广泛特性集弥补了速度上的轻微折衷, 如[特性比较](Feature-Comparison)所述.
