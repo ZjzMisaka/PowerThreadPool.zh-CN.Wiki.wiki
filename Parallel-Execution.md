@@ -93,7 +93,7 @@
   表示组名的字符串。如果未提供，则会自动生成唯一标识符。默认值为 `null`。
 
 ### 返回值
-- [组对象](Work-Group#group-control)
+- [任务组对象](Work-Group#group-control)
 
 ## StopWatching
 
