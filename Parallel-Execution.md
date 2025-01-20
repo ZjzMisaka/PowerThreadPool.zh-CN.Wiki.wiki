@@ -66,12 +66,12 @@
 
 ## Watch
 
-`Watch` 用于监控一个可观察的集合（observable collection）是否发生变化，并通过指定的操作处理集合中的每个元素。当你需要处理动态集合并在集合发生变化时对其元素进行操作时，此方法特别有用。  
-当集合发生变化时，集合中的所有元素将被提取并传递给用户指定的操作进行处理。如果工作被取消、停止或发生异常，这些元素将被重新添加回集合。
+`Watch` 用于监控一个可观察的集合（observable collection）是否发生变化, 并通过指定的操作处理集合中的每个元素. 当你需要处理动态集合并在集合发生变化时对其元素进行操作时, 此方法特别有用.   
+当集合发生变化时, 集合中的所有元素将被提取并传递给用户指定的操作进行处理. 如果工作被取消, 停止或发生异常, 这些元素将被重新添加回集合. 
 
-### 方法重载
+### 重载
 1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
-   监控一个可观察的集合（observable collection）并通过指定的操作处理集合中的每个元素。
+   监控一个可观察的集合（observable collection）并通过指定的操作处理集合中的每个元素. 
    ```csharp
    // Watch 之前的操作
    powerPool.Watch(collection, (i) => Dosomething(i));
@@ -79,38 +79,38 @@
    ```
 
 ### 参数
-- `source`：  
-  要监控和处理的可观察集合（`ConcurrentObservableCollection<TSource>`）。
-- `body`：  
-  用于对集合中每个元素执行的操作（`Action<TSource>`）。该操作定义了对每个元素的逻辑处理。
-- `addBackWhenWorkCanceled`（可选）：  
-  如果工作被取消，元素将被重新添加回集合。默认值为 `true`。
-- `addBackWhenWorkStopped`（可选）：  
-  如果工作被停止，元素将被重新添加回集合。默认值为 `true`。
-- `addBackWhenWorkFailed`（可选）：  
-  如果发生异常，元素将被重新添加回集合。默认值为 `true`。
-- `groupName`（可选）：  
-  表示组名的字符串。如果未提供，则会自动生成唯一标识符。默认值为 `null`。
+- `source`:  
+  要监控和处理的可观察集合 (`ConcurrentObservableCollection<TSource>`). 
+- `body`:  
+  用于对集合中每个元素执行的操作 (`Action<TSource>`). 该操作定义了对每个元素的逻辑处理. 
+- `addBackWhenWorkCanceled` (可选): 
+  如果工作被取消, 元素将被重新添加回集合. 默认值为 `true`. 
+- `addBackWhenWorkStopped` (可选): 
+  如果工作被停止, 元素将被重新添加回集合. 默认值为 `true`. 
+- `addBackWhenWorkFailed` (可选): 
+  如果发生异常, 元素将被重新添加回集合. 默认值为 `true`. 
+- `groupName` (可选): 
+  表示组名的字符串. 如果未提供, 则会自动生成唯一标识符. 默认值为 `null`. 
 
 ### 返回值
 - [任务组对象](Work-Group#group-control)
 
 ## StopWatching
 
-`StopWatching` 用于停止监控一个可观察的集合是否发生变化。当你不再需要处理集合的更新或需要中止相关任务时，此方法非常有用。
+`StopWatching` 用于停止监控一个可观察的集合是否发生变化. 当你不再需要处理集合的更新或需要中止相关任务时, 此方法非常有用. 
 
-### 方法重载
+### 重载
 1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false, bool forceStop = false)`  
-   停止监控可观察集合的变化。
+   停止监控可观察集合的变化.
    ```csharp
    // Watch 之后的操作
    powerPool.StopWatching(collection);
    ```
 
 ### 参数
-- `source`：  
-  要停止监控的可观察集合（`ConcurrentObservableCollection<TSource>`）。
-- `keepRunning`（可选）：  
-  一个布尔值，指示是否允许现有任务继续运行。默认值为 `false`。
-- `forceStop`（可选）：  
-  一个布尔值，指示是否强制停止所有正在运行的任务。默认值为 `false`。
+- `source`:  
+  要停止监控的可观察集合 (`ConcurrentObservableCollection<TSource>`).
+- `keepRunning` (可选):  
+  一个布尔值, 指示是否允许现有任务继续运行. 默认值为 `false`.
+- `forceStop` (可选):  
+  一个布尔值, 指示是否强制停止所有正在运行的任务. 默认值为 `false`.
