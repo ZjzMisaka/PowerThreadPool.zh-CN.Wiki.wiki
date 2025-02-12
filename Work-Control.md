@@ -66,7 +66,7 @@ powerPool.Wait(id1);
 ### Pause(暂停) Resume(恢复) Stop(停止)
 
 由于 `Thread.Abort`, `Thread.Suspend` 和 `Thread.Resume` 可能导致不可预测的行为, 它们在较新的 .NET 版本中已被弃用, 因此 PowerThreadPool 库也不使用这些 API 来控制线程.   
-PowerThreadPool 封装了 `CancellationTokenSource` 和 `ManualResetEvent` 的操作, 提供了协作的线程池和任务控制. 
+PowerThreadPool 封装了 `CancellationTokenSource` 和 `ManualResetEvent` 的操作, 提供了协作式的线程池和任务控制. 
 
 #### 协作控制
 
