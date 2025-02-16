@@ -97,7 +97,7 @@
 
 ## StopWatching
 
-`StopWatching` 用于停止监控一个可观察的集合是否发生变化. 当你不再需要处理集合的更新或需要中止相关任务时, 此方法非常有用. 
+`StopWatching` 用于停止监控一个可观察的集合是否发生变化. 当不再需要处理集合的更新或需要中止相关任务时, 可以调用此函数. 
 
 ### 重载
 1. `StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false, bool forceStop = false)`  
