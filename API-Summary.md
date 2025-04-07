@@ -42,6 +42,7 @@
 |For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)|创建一个并行循环, 执行从 start 到 end 的迭代. |组对象|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
+|Start()|开始运行线程池 (仅当PowerPoolOption.StartSuspended为true时)||
 |ClearResultStorage()|清除结果存储区. |-|
 |ClearResultStorage(string workID)|清除指定任务 ID 的结果存储区. |-|
 |ClearResultStorage(IEnumerable<string> workIDList)|清除指定任务 ID 列表的结果存储区. |-|
