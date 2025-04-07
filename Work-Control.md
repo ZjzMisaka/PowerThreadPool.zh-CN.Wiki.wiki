@@ -191,7 +191,7 @@ powerPool.Wait(workIDList);
 
 需要 `谓词函数` 作为参数.   
 它将根据谓词函数从现有结果中搜索匹配的结果集合. 谓词函数是一个接受 `ExecuteResult<TResult>` 作为参数并返回 `bool` 值的函数, 类似于 LINQ 中的 `Where`.   
-由于它从已有结果中筛选, 因此不会导致阻塞, 因此没有异步版本. 
+由于它从已有结果中筛选, 不会导致阻塞, 因此没有异步版本. 
 
 `Fetch` 的异步版本是 `FetchAsync`. 
 
@@ -203,7 +203,7 @@ powerPool.Fetch<int>(x => x.Result >= 3);
 
 #### 获取已完成任务的结果
 
-默认情况下, 为了防止内存溢出, 线程池不存储任务执行结果. 如果你希望保留已完成任务的结果, 应将 `WorkOption.ShouldStoreResult` 设置为 true, 这会指示线程池在任务完成后保存结果. 
+默认情况下, 为了防止内存泄漏, 线程池不存储任务执行结果. 如果你希望保留已完成任务的结果, 应将 `WorkOption.ShouldStoreResult` 设置为 true, 这会指示线程池在任务完成后保存结果. 
 
 #### 清除已保存的执行结果
 
