@@ -43,8 +43,13 @@ bool ClearFailedWorkRecordWhenPoolStart;
 ```csharp
 Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```
+**任务ID的类型.**
+```csharp
+WorkIDType WorkIDType;
+```
 
 ## 枚举
 ```csharp
 enum QueueType { FIFO, LIFO };
+enum WorkIDType { LongIncrement, Guid };
 ```
