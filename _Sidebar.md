@@ -1,4 +1,4 @@
-## [主页](Home) 
+## [主页](Home) | [DeepWiki](https://deepwiki.com/ZjzMisaka/PowerThreadPool/)
 
 ### 特性
 - [线程池控制 | 任务控制](Work-Control)
