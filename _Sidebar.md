@@ -48,3 +48,4 @@
 - [TimeoutOption (超时配置)](TimeoutOption)  
 - [RetryOption (重试配置)](RetryOption)  
 - [RunningTimerOption (运行计时器配置)](RunningTimerOption)  
+- [RejectOption (拒绝策略配置)](RejectOption)  
