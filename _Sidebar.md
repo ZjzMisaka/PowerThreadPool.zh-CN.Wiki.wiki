@@ -13,6 +13,7 @@
     - [空闲线程计划销毁](DestroyThreadOption)
     - [线程饥饿对策 (长时任务支持)](Thread-Pool-Sizing#线程饥饿)
 - [任务回调 | 默认回调](Callback)
+- [拒绝策略](Rejection-Policy)
 - [并行执行](Parallel-Execution)
     - [循环](Parallel-Execution#For)
     - [遍历](Parallel-Execution#ForEach)
