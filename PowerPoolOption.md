@@ -47,6 +47,10 @@ Func<IStealablePriorityCollection<string>> CustomQueueFactory;
 ```csharp
 WorkIDType WorkIDType;
 ```
+**拒绝策略.**
+```csharp
+RejectOption RejectOption;
+```
 
 ## 枚举
 ```csharp
