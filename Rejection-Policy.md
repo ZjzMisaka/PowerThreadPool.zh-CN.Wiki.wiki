@@ -59,7 +59,7 @@
 包含如下内容：
 
 - `ThreadQueueLimit` (int):  
-  每个Worker允许排队的最大任务数, 超过后触发拒绝策略. 
+  每个线程允许排队的最大任务数, 超过后触发拒绝策略. 
 - `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardOldestPolicy`):  
   指定采用哪种拒绝策略. 
 
