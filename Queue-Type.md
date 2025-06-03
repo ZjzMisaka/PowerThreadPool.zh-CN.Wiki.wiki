@@ -26,3 +26,7 @@ T Get();
 ```csharp
 T Steal();
 ```
+**从集合中丢弃优先级最低的项.**
+```csharp
+T Discard();
+```
