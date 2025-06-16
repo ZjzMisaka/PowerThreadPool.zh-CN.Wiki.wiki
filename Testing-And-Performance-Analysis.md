@@ -12,7 +12,7 @@ PowerThreadPool经过了[经过精心测试](https://app.codecov.io/gh/ZjzMisaka
 ## 基准测试
 
 ### 同步报告
-运行50个任务, `每个任务包含三个await Task.Delay(10);`  
+运行1000个任务, 每个任务执行100000次开平方计算  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.4061)
@@ -29,7 +29,7 @@ Unknown processor
 | TestPowerThreadPool  | 2.842 ms | 0.0061 ms | 0.0057 ms | 39.0625 | 11.7188 | 499.08 KB |
 
 ### 异步报告
-运行1000个任务, 每个任务执行100000次开平方计算  
+运行50个任务, `每个任务包含三个await Task.Delay(10);`  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.4349)
