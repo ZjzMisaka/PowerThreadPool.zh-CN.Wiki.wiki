@@ -1,6 +1,7 @@
 ## [主页](Home) | [DeepWiki](https://deepwiki.com/ZjzMisaka/PowerThreadPool/)
 
 ### 特性
+- [同步 | 异步](Sync-Async)
 - [线程池控制 | 任务控制](Work-Control)
     - [停止](Work-Control#pause暂停-resume恢复-stop停止)
     - [暂停](Work-Control#pause暂停-resume恢复-stop停止)
