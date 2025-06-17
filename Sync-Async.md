@@ -10,7 +10,7 @@ powerPool.QueueWorkItem(() =>
 ```
 
 ### 异步任务
-PowerThreadPool 原生支持 `Task` 或 `Task<TResult>` 类型的异步任务, 可通过 [QueueWorkItemAsync](https://github.com/ZjzMisaka/PowerThreadPool.zh-CN.Wiki/wiki/PowerPool#%E5%87%BD%E6%95%B0) 函数提交异步任务  
+PowerThreadPool 原生支持 `Task` 或 `Task<TResult>` 类型的异步任务, 可通过 [QueueWorkItemAsync函数](https://github.com/ZjzMisaka/PowerThreadPool.zh-CN.Wiki/wiki/PowerPool#%E5%87%BD%E6%95%B0) 提交异步任务  
 ```csharp
 powerPool.QueueWorkItemAsync(async () =>
 {
