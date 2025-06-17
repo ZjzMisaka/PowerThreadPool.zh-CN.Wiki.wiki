@@ -1,5 +1,6 @@
 | 特性 | PowerThreadPool | SmartThreadPool | TPL | .NET ThreadPool |
 | --- | --- | --- | --- | --- |
+| 同步/异步 | √ |  | √ |  |
 | 停止 | √ | √ (仅NET Framework) |  |  |
 | 暂停 | √ | |  |  |
 | 恢复 | √ |  |  |  |
