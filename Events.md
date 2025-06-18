@@ -52,6 +52,11 @@ event EventHandler<WorkCanceledEventArgs> WorkCanceled;
 ```csharp
 event EventHandler<WorkRejectedEventArgs> WorkRejected;
 ```
+### WorkDiscarded
+当任务被丢弃时触发此事件.  
+```csharp
+event EventHandler<WorkDiscardedEventArgs> WorkDiscarded;
+```
 ### ErrorOccurred
 当线程池内或工作项执行过程中发生错误时触发此事件. 它提供了有关错误的详细信息.  
 ```csharp
