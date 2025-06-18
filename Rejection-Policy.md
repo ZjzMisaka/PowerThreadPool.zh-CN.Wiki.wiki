@@ -101,3 +101,5 @@ var pool = new PowerPool(options);
 ## 相关事件
 
 如果已附加处理器, 无论采用哪种策略, 每当工作项被拒绝时都会触发 `WorkRejected` 事件. 这样可以进行日志记录或自定义拒绝处理. 
+
+如果一个工作项被丢弃了, 会触发 `WorkDiscarded` 事件.
