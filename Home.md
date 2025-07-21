@@ -9,7 +9,7 @@
 [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
 [![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=for-the-badge)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
 
-PTP是一个功能全面且高性能的无锁线程池, 它支持细粒度的任务控制, 拥有灵活的并发和强大的错误处理能力, 以及可以处理各种类型任务的易用的API.  
+PTP是一个功能全面且高性能的无锁线程池, 它支持细粒度的任务控制, 拥有灵活的并发和强大的错误处理能力, 能够轻松管理各种同步与异步工作负载.  
 
 ## 安装
 如果你想在你的项目中使用PowerThreadPool, 你可以 [直接从Nuget安装](https://www.nuget.org/packages/PowerThreadPool/).  
