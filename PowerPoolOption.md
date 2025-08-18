@@ -51,6 +51,10 @@ WorkIDType WorkIDType;
 ```csharp
 RejectOption RejectOption;
 ```
+**如果为true, 线程池一次只会窃取一个工作.**
+```csharp
+boolStealOneWorkOnly;
+```
 
 ## 枚举
 ```csharp
