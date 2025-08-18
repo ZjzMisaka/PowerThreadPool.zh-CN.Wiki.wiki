@@ -43,3 +43,12 @@ RetryOption RetryOption;
 ```csharp
 bool StorageResult;
 ```
+**是否应将任务放入本地Worker的队列中**
+```csharp
+WorkPlacementPolicy WorkPlacementPolicy;
+```
+
+## 枚举
+```csharp
+enum WorkPlacementPolicy { PreferLocalWorker, PreferIdleThenLocal, PreferIdleThenLeastLoaded };
+```
