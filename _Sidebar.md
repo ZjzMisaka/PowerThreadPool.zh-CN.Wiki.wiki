@@ -10,7 +10,7 @@
     - [等待](Work-Control#wait等待)
     - [获取](Work-Control#fetch获取)
     - [取消](Work-Control#cancel取消)
-- [Divide And Conquer](Divide-And-Conquer)
+- [分治任务](Divide-And-Conquer)
 - [线程池动态调整](Thread-Pool-Sizing)
     - [空闲线程计划销毁](DestroyThreadOption)
     - [线程饥饿对策 (长时任务支持)](Thread-Pool-Sizing#线程饥饿)
