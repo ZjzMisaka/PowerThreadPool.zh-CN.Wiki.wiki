@@ -31,13 +31,13 @@ string Name;
 |---|---|---|
 |Add(string workID)|将任务添加到组. |如果任务不存在, 则返回 `false`. <br />修改 `WorkOption.Group`. |
 |Remove(string workID)|从组中移除任务. |如果任务不存在, 或者任务不属于该组, 则返回 `false`. |
-|Wait()|等待直到该组中的所有任务完成. ||
-|WaitAsync()|异步等待直到该组中的所有任务完成. ||
-|Fetch<TResult>(bool removeAfterFetch = false)|获取任务结果. |返回任务结果列表. |
-|Fetch(bool removeAfterFetch = false)|获取任务结果. |返回任务结果列表. |
-|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false)|获取任务结果. |返回任务结果列表. |
-|FetchAsync<TResult>(bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
-|FetchAsync(bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
+|Wait(bool helpWhileWaiting = false)|等待直到该组中的所有任务完成. ||
+|WaitAsync(bool helpWhileWaiting = false)|异步等待直到该组中的所有任务完成. ||
+|Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
+|Fetch(bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
+|Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
+|FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
+|FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
 |Stop(bool forceStop = false)|停止该组中的所有任务. |如果没有线程在运行, 则返回 `false`. |
 |Pause()|暂停该组中的所有任务. |返回不存在的任务的ID列表. |
 |Resume()|恢复该组中的所有任务. |返回不存在的任务的ID列表. |
