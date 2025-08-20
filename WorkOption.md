@@ -41,7 +41,7 @@ RetryOption RetryOption;
 ```
 **是否存储任务结果.**
 ```csharp
-bool StorageResult;
+bool ShouldStoreResult;
 ```
 **是否应将任务放入本地Worker的队列中**
 ```csharp
