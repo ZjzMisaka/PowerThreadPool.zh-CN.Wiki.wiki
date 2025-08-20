@@ -9,11 +9,11 @@ DestroyThreadOption DestroyThreadOption;
 ```
 **线程池中的所有任务被允许运行的总最大时间, 在此时间后它们将被终止.**
 ```csharp
-TimeoutOption Timeout;
+TimeoutOption TimeoutOption;
 ```
 **线程池中单个任务被允许运行的默认最大时间, 在此时间后它将被终止.**
 ```csharp
-TimeoutOption DefaultWorkTimeout;
+TimeoutOption DefaultWorkTimeoutOption;
 ```
 **设置后, 当线程池处于运行状态时, 它将定期触发.**
 ```csharp
