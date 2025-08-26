@@ -110,7 +110,7 @@ event EventHandler<EventArgs> PoolStarted;
 event EventHandler<PoolIdledEventArgs> PoolIdled;
 ```
 ```csharp
-event <RunningWorkerCountChangedEventArgs> RunningWorkerCountChanged;
+event EventHandler<RunningWorkerCountChangedEventArgs> RunningWorkerCountChanged;
 ```
 ```csharp
 event EventHandler<WorkStartedEventArgs> WorkStarted;
