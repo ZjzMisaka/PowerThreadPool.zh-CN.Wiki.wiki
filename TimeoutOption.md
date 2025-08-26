@@ -3,7 +3,7 @@
 ```csharp
 int Duration;
 ```
-**如果forceStop被设为true, Thread.Interrupt() 和 Thread.Join() 会被调用.**
+**如果forceStop被设为true, Thread.Interrupt() 会被调用.**
 ```csharp
 bool ForceStop;
 ```
