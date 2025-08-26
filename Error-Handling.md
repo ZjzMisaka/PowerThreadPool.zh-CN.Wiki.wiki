@@ -49,12 +49,15 @@ enum ErrorFrom
     DefaultCallback,
     PoolStarted,
     PoolIdled,
+    RunningWorkerCountChanged,
     WorkStarted,
     WorkEnded,
     PoolTimedOut,
     WorkTimedOut,
     WorkStopped,
     WorkCanceled,
+    WorkRejected,
+    WorkDiscarded,
     WorkLogic,
 }
 ```
