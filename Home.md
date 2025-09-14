@@ -9,7 +9,7 @@
 [![Codecov](https://img.shields.io/codecov/c/github/ZjzMisaka/PowerThreadPool?style=for-the-badge)](https://app.codecov.io/gh/ZjzMisaka/PowerThreadPool)
 [![CodeFactor](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool/badge?style=for-the-badge)](https://www.codefactor.io/repository/github/zjzmisaka/powerthreadpool)
 
-PTP是一个功能全面且高性能的低争用线程池, 它支持细粒度的任务控制, 拥有灵活的并发和强大的错误处理能力, 能够轻松管理各种同步与异步工作负载.  
+一个全面且高效的低竞争线程池, 用于管理同步和异步工作负载. 它提供精细的工作控制, 灵活的并发性和健壮的错误处理.  
 
 ## 打包
 ```ps1
@@ -22,7 +22,7 @@ powershell -File build.ps1 -Version {Version}
 
 ## 入门
 ### 开箱即用: 执行一个简单的任务
-PowerThreadPool的设计是开箱即用的. 对于简单的工作无需任何复杂的配置即可上手.  
+PTP的设计是开箱即用的. 对于简单的工作无需任何复杂的配置即可上手.  
 ```csharp
 PowerPool powerPool = new PowerPool();
 // Sync
