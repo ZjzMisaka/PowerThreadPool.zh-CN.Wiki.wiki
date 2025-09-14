@@ -33,7 +33,7 @@
 - [运行计时器](Running-Timer)
 - [队列类型 (先进先出 | 后进先出 | 自定义)](Queue-Type)
 - [负载均衡](https://en.wikipedia.org/wiki/Work_stealing)
-- [无锁](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
+- [低争用设计](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
  
 ### [API总览](API-Summary)  
 **核心**
