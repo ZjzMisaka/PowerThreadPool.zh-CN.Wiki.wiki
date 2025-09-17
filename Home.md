@@ -102,4 +102,4 @@ string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<Execu
 
 ## 更多
 [测试与性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison)  
-**参与**: [加入我们成长中的社区](https://github.com/ZjzMisaka/PowerThreadPool/discussions/258)  
+**参与**: [加入成长中的社区](https://github.com/ZjzMisaka/PowerThreadPool/discussions/258)  
