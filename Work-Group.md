@@ -38,7 +38,8 @@ string Name;
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
 |FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
 |FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
-|Stop(bool forceStop = false)|停止该组中的所有任务. |如果没有线程在运行, 则返回 `false`. |
+|Stop()|停止该组中的所有任务. |如果没有线程在运行, 则返回 `false`. |
+|ForceStop()|强制停止该组中的所有任务. |如果没有线程在运行, 则返回 `false`. |
 |Pause()|暂停该组中的所有任务. |返回不存在的任务的ID列表. |
 |Resume()|恢复该组中的所有任务. |返回不存在的任务的ID列表. |
 |Cancel()|取消该组中的所有任务. |返回不存在的任务的ID列表. |
