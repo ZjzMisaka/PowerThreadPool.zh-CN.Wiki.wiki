@@ -161,9 +161,9 @@ string workID = powerPool.QueueWorkItem(() =>
 ```
 
 ```csharp
-powerPool.ForceStop(true);
-powerPool.ForceStop(workID, true);
-powerPool.ForceStop(workIDList, true);
+powerPool.ForceStop();
+powerPool.ForceStop(workID);
+powerPool.ForceStop(workIDList);
 ```
 
 ### Wait(等待)
