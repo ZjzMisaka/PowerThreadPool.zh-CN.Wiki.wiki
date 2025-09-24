@@ -39,7 +39,7 @@ var opt = new WorkOption<long>
     WorkPlacementPolicy = WorkPlacementPolicy.PreferLocalWorker
 };
 
-string id = pool.QueueWorkItem<long>(() => /* compute */, opt);
+WorkID id = pool.QueueWorkItem<long>(() => /* compute */, opt);
 ```
 
 - 在线程池管理的线程内运行的递归函数中, PreferLocalWorker 通常能带来最佳性能与局部性. 
@@ -65,7 +65,7 @@ var options = new PowerPoolOption
 - PowerPool.Wait(helpWhileWaiting: true)
 - Work.Wait(helpWhileWaiting: true)
 - Fetch<TResult>(id, removeAfterFetch: ..., helpWhileWaiting: true)
-- Fetch<TResult>(IEnumerable<string>, ...)
+- Fetch<TResult>(IEnumerable<WorkID>, ...)
 - Group.Wait(helpWhileWaiting: true)
 - Group.Fetch(..., helpWhileWaiting: true)
 
@@ -101,7 +101,7 @@ long Solve(int l, int r)
     };
 
     // 入队一侧
-    string rightId = pool.QueueWorkItem(() => Solve(m + 1, r), opt);
+    WorkID rightId = pool.QueueWorkItem(() => Solve(m + 1, r), opt);
 
     // 另一侧就地计算
     long left = Solve(l, m);
@@ -115,7 +115,7 @@ long Solve(int l, int r)
 
 ### 完全在线程池内: 顶层任务入队递归, 主线程带帮助地等待
 ```csharp
-string rootId = pool.QueueWorkItem<long>(() => Solve(0, n - 1), new WorkOption<long>
+WorkID rootId = pool.QueueWorkItem<long>(() => Solve(0, n - 1), new WorkOption<long>
 {
     ShouldStoreResult = true,
     WorkPlacementPolicy = WorkPlacementPolicy.PreferIdleThenLocal
@@ -148,7 +148,7 @@ var opt = new WorkOption<long>
     WorkPlacementPolicy = WorkPlacementPolicy.PreferLocalWorker
 };
 
-string id = pool.QueueWorkItem<long>(() => /* subproblem */, opt);
+WorkID id = pool.QueueWorkItem<long>(() => /* subproblem */, opt);
 
 // 之后
 var grp = pool.GetGroup(groupName);
