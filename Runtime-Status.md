@@ -28,7 +28,7 @@ int WaitingWorkCount;
 [只读]  
 **等待中的任务 ID 列表**
 ```csharp
-IEnumerable<string> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkList;
 ```
 
 [只读]  
@@ -42,7 +42,7 @@ int FailedWorkCount;
 **失败的任务 ID 列表**  
 当线程池再次启动时, 该列表将被清空. 
 ```csharp
-IEnumerable<string> FailedWorkList;
+IEnumerable<WorkID> FailedWorkList;
 ```
 
 [只读]  
