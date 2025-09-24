@@ -29,7 +29,7 @@ bool IsBackground;
 ```
 **此任务依赖的一组任务.在所有依赖的任务执行完成之前, 此任务不会开始.**
 ```csharp
-ConcurrentSet<string> Dependents;
+ConcurrentSet<WorkID> Dependents;
 ```
 **是否为[长时间运行的任务](Thread-Pool-Sizing#thread-starvation).**
 ```csharp
