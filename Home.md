@@ -86,16 +86,16 @@ powerPool.QueueWorkItemAsync(async () =>
 
 ### 参考
 ``` csharp
-string QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
-string QueueWorkItem(Action action, *);
-string QueueWorkItem(Action<object[]> action, object[] param, *);
-string QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
-string QueueWorkItem<TResult>(Func<TResult> function, *);
-string QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
-string QueueWorkItemAsync(Func<Task> asyncFunc, *);
-string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
-string QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
-string QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
+WorkID QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
+WorkID QueueWorkItem(Action action, *);
+WorkID QueueWorkItem(Action<object[]> action, object[] param, *);
+WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
+WorkID QueueWorkItem<TResult>(Func<TResult> function, *);
+WorkID QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
+WorkID QueueWorkItemAsync(Func<Task> asyncFunc, *);
+WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
+WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
+WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
 ```
 - 星号 (*) 表示可选参数，可以是WorkOption或委托 (`Action<ExecuteResult<object>>` or `Action<ExecuteResult<TResult>>`), 取决于第一个参数是Action还是Func. 
 - 在省略号 (…) 处, 最多可以提供五个泛型参数. 
