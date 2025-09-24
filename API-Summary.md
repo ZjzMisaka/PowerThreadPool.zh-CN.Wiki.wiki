@@ -20,9 +20,12 @@
 |FetchAsync(string id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |(Task) 任务结果|
 |FetchAsync<TResult>(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |(Task) 任务结果|
 |FetchAsync(IEnumerable<string> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |(Task) 任务结果|
-|Stop(bool forceStop = false)|停止所有任务. 如果 forceStop 为 true, 将调用 Thread.Interrupt(). |如果没有线程运行则返回 false|
-|Stop(string id, bool forceStop = false)|根据 ID 停止任务. 如果 forceStop 为 true, 将调用 Thread.Interrupt(). |如果任务不存在或已完成则返回 false|
-|Stop(IEnumerable<string> idList, bool forceStop = false)|根据 ID 列表停止任务. 如果 forceStop 为 true, 将调用 Thread.Interrupt(). |返回一个不存在或未完成任务的 ID 列表|
+|Stop()|停止所有任务. |如果没有线程运行则返回 false|
+|ForceStop()|强制停止所有任务. 将调用 Thread.Interrupt(). |如果没有线程运行则返回 false|
+|Stop(string id)|根据 ID 停止任务. |如果任务不存在或已完成则返回 false|
+|ForceStop(string id)|根据 ID 强制停止任务. 将调用 Thread.Interrupt(). |如果任务不存在或已完成则返回 false|
+|Stop(IEnumerable<string> idList)|根据 ID 列表停止任务. |返回一个不存在或未完成任务的 ID 列表|
+|ForceStop(IEnumerable<string> idList)|根据 ID 列表强制停止任务. 将调用 Thread.Interrupt(). |返回一个不存在或未完成任务的 ID 列表|
 |Pause()|暂停所有线程. |-|
 |Pause(string id)|根据 ID 暂停线程. |如果任务 ID 存在|
 |Pause(IEnumerable<string> idList)|根据 ID 列表暂停线程. |返回一个不存在任务的 ID 列表|
