@@ -7,7 +7,9 @@
 **Resume(...)**  
 恢复线程池或任务, 可以使用 `work id(s)` 作为参数.   
 **Stop(...)**  
-停止线程池或任务, 可以使用 `work id(s)` 和 `强制停止标志` 作为参数.   
+停止线程池或任务, 可以使用 `work id(s)` 作为参数.   
+**ForceStop(...)**  
+强制停止线程池或任务, 可以使用 `work id(s)` 作为参数.   
 **Wait\[Async\](...)**  
 阻塞并等待线程池或任务完成, 可以使用 `work id(s)`, `等待时协助标志` 作为参数.   
 **Fetch\[Async\](...)**  
@@ -144,7 +146,7 @@ powerPool.Stop(workIDList);
 
 #### 强制停止
 
-当 `Stop` 函数接受布尔参数 (即 `forceStop`)为 true 时, 即使任务逻辑中未插入 `StopIfRequested(...)`, 它也可以停止线程, 因为将调用 `Thread.Interrupt()`. 线程池将在捕获 ThreadInterruptedException 后立即终止线程.   
+`ForceStop` 函数被调用后, 即使任务逻辑中未插入 `StopIfRequested(...)`, 它也可以停止线程, 因为将调用 `Thread.Interrupt()`. 线程池将在捕获 ThreadInterruptedException 后立即终止线程.   
 虽然这种方式比 `Thread.Abort` 更安全, 但从业务逻辑的角度来看, 它仍可能导致不可预知的结果, 且无法保证退出线程所需的时间, 因此应尽量**避免使用强制停止**.   
 以这种方式停止的线程将被销毁, 不会被保留. 
 
@@ -159,9 +161,9 @@ string workID = powerPool.QueueWorkItem(() =>
 ```
 
 ```csharp
-powerPool.Stop(true);
-powerPool.Stop(workID, true);
-powerPool.Stop(workIDList, true);
+powerPool.ForceStop(true);
+powerPool.ForceStop(workID, true);
+powerPool.ForceStop(workIDList, true);
 ```
 
 ### Wait(等待)
