@@ -28,7 +28,7 @@
 ```csharp
 PowerPool powerPool = new PowerPool();
 
-string id0 = powerPool.QueueWorkItem(() =>
+WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -47,7 +47,7 @@ powerPool.Stop();
 powerPool.Wait();
 ExecuteResult<bool> result = await resultTask;
 
-string id1 = powerPool.QueueWorkItem(() =>
+WorkID id1 = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -83,7 +83,7 @@ PowerThreadPool 封装了 `CancellationTokenSource` 和 `ManualResetEvent` 的�
   以这种方式停止任务不会触发 `WorkStopped` 事件, 而是被视为任务已正常完成. 
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -95,7 +95,7 @@ string workID = powerPool.QueueWorkItem(() =>
 ```
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -118,7 +118,7 @@ string workID = powerPool.QueueWorkItem(() =>
 ```
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
@@ -151,7 +151,7 @@ powerPool.Stop(workIDList);
 以这种方式停止的线程将被销毁, 不会被保留. 
 
 ```csharp
-string workID = powerPool.QueueWorkItem(() =>
+WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
