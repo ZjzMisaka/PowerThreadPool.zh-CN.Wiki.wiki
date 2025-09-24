@@ -1,7 +1,7 @@
 ## Properties
 [只读] **任务id.**
 ```csharp
-string ID;
+WorkID ID;
 ```
 [只读] **任务的返回值.**
 ```csharp
