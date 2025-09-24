@@ -19,7 +19,7 @@ powerPool.QueueWorkItem(() =>
     return 100;
 }, (res) =>
 {
-    string id = res.ID;
+    WorkID id = res.ID;
     int result = res.Result;
     Exception exception = res.Exception;
     Status status = res.Status;
