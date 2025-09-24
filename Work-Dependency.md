@@ -1,11 +1,11 @@
 如果设置了 `WorkOption.Dependents`, 直到所有依赖的任务执行完毕, 该任务都不会开始. 
 
 ```csharp
-string id0 = powerPool.QueueWorkItem(() =>
+WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     // Do something
 });
-string id1 = powerPool.QueueWorkItem(() =>
+WorkID id1 = powerPool.QueueWorkItem(() =>
 {
     // Do something
 });
@@ -16,7 +16,7 @@ powerPool.QueueWorkItem(() =>
 },
 new WorkOption()
 {
-    Dependents = new ConcurrentSet<string>() { id0, id1 }
+    Dependents = new ConcurrentSet<WorkID>() { id0, id1 }
 });
 ```
 
