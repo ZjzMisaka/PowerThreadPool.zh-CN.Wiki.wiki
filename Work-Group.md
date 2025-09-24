@@ -29,8 +29,8 @@ string Name;
 
 |名称|简介|返回值|
 |---|---|---|
-|Add(string workID)|将任务添加到组. |如果任务不存在, 则返回 `false`. <br />修改 `WorkOption.Group`. |
-|Remove(string workID)|从组中移除任务. |如果任务不存在, 或者任务不属于该组, 则返回 `false`. |
+|Add(WorkID workID)|将任务添加到组. |如果任务不存在, 则返回 `false`. <br />修改 `WorkOption.Group`. |
+|Remove(WorkID workID)|从组中移除任务. |如果任务不存在, 或者任务不属于该组, 则返回 `false`. |
 |Wait(bool helpWhileWaiting = false)|等待直到该组中的所有任务完成. ||
 |WaitAsync(bool helpWhileWaiting = false)|异步等待直到该组中的所有任务完成. ||
 |Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
