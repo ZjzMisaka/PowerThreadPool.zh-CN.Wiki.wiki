@@ -17,7 +17,7 @@ powershell -File build.ps1 -Version {Version}
 ```
 
 ## 安装
-如果你想在项目中使用PowerThreadPool, 可以 [直接从Nuget安装](https://www.nuget.org/packages/PowerThreadPool/).  
+如果你想在项目中使用PowerThreadPool, 可以 [直接从Nuget安装](https://www.nuget.org/packages/PowerThreadPool/) PTP.  
 支持: Net40+ | Net5.0+ | netstandard2.0+  
 
 ## 入门
