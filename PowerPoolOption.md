@@ -55,6 +55,10 @@ RejectOption RejectOption;
 ```csharp
 bool StealOneWorkOnly;
 ```
+**表示是否启用指标的收集, 包括计数和持续时间.**
+```csharp
+bool EnableStatisticsCollection;
+```
 
 ## 枚举
 ```csharp
