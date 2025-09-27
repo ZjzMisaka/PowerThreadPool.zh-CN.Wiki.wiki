@@ -107,6 +107,13 @@
    powerPool.StopWatching(collection);
    ```
 
+2. `ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)`
+    强制停止监控可观察集合的变化.
+    ```csharp
+    // After watching
+    powerPool.StopWatching(collection);
+    ```
+
 ### 参数
 - `source`:  
   要停止监控的可观察集合 (`ConcurrentObservableCollection<TSource>`).
