@@ -11,9 +11,9 @@ TResult Result;
 ```csharp
 Status Status;
 ```
-[Get only] **是否未找到结果.**
+[Get only] **是否找到结果.**
 ```csharp
-bool IsNotFound;
+bool IsFound;
 ```
 [只读] **如果执行失败, 将会在此存放异常.**
 ```csharp
