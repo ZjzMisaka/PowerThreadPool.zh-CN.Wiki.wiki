@@ -16,10 +16,10 @@
 |Fetch<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|根据条件获取任务结果. |返回一个任务结果列表|
-|FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |(Task) 任务结果|
-|FetchAsync(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |(Task) 任务结果|
-|FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |(Task) 任务结果|
-|FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync(WorkID id, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
 |Stop()|停止所有任务. |如果没有线程运行则返回 false|
 |ForceStop()|强制停止所有任务. 将调用 Thread.Interrupt(). |如果没有线程运行则返回 false|
 |Stop(WorkID id)|根据 ID 停止任务. |如果任务不存在或已完成则返回 false|
