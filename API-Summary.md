@@ -6,20 +6,34 @@
 |StopIfRequested(Func<bool> beforeStop = null)|在任务逻辑中调用此函数, 当用户调用 Stop(...) 时可以停止. <br>为了退出逻辑, 函数会抛出一个 PowerThreadPool.Exceptions.WorkStopException. 不要捕获该异常. <br>如果不希望以这种方式退出逻辑 (例如, 有一些非托管资源需要在退出前释放) , 建议使用 CheckIfRequestedStop. |-|
 |CheckIfRequestedStop()|在任务逻辑中调用此函数, 检查是否请求停止 (如果用户调用 Stop(...)) . <br>若返回 true, 你可以执行一些预操作 (如释放非托管资源) , 然后安全退出逻辑. |是否请求停止|
 |Wait(bool helpWhileWaiting = false)|阻塞调用线程, 直到所有任务结束. |-|
+|Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false)|阻塞调用线程, 直到所有任务结束. |-|
 |Wait(WorkID id, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定任务结束. |如果任务未运行则返回 false|
+|Wait(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定任务结束. |如果任务未运行则返回 false|
 |Wait(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定的任务结束. |返回一个未运行任务的ID列表|
+|Wait(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定的任务结束. |返回一个未运行任务的ID列表|
 |WaitAsync(bool helpWhileWaiting = false)|异步阻塞调用线程, 直到所有任务结束. |Task|
+|WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到所有任务结束. |Task|
 |WaitAsync(WorkID id, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定任务结束. |(Task) 如果任务未运行则返回 false|
+|WaitAsync(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定任务结束. |(Task) 如果任务未运行则返回 false|
 |WaitAsync(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定的任务结束. |(Task) 返回一个未运行任务的ID列表|
+|WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定的任务结束. |(Task) 返回一个未运行任务的ID列表|
 |Fetch<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
+|Fetch<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
+|Fetch(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
+|Fetch<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
+|Fetch(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|根据条件获取任务结果. |返回一个任务结果列表|
 |FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync<TResult>(CancellationToken cancellationToken, WorkID id, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
 |FetchAsync(WorkID id, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
 |FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
 |FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
+|FetchAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false)|异步获取任务结果. |(Task) 任务结果|
 |Stop()|停止所有任务. |如果没有线程运行则返回 false|
 |ForceStop()|强制停止所有任务. 将调用 Thread.Interrupt(). |如果没有线程运行则返回 false|
 |Stop(WorkID id)|根据 ID 停止任务. |如果任务不存在或已完成则返回 false|
