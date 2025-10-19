@@ -9,7 +9,7 @@ PowerThreadPool经过了[经过精心测试](https://app.codecov.io/gh/ZjzMisaka
 确保在各种情况下的稳健性和可靠性.
 
 
-## Benchmark
+## 基准测试
 
 ### BenchmarkSyncWork
 运行1,000个任务, 每个任务执行100,000次开平方计算  
