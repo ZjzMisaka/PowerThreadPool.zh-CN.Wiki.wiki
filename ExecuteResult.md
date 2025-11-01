@@ -37,7 +37,6 @@ public DateTime EndDateTime;
 ```csharp
 public long Duration;
 ```
-```
 [只读] **重试信息.**
 ```csharp
 public RetryInfo RetryInfo;
