@@ -30,6 +30,7 @@ public DateTime StartDateTime;
 [只读] **结束执行时间.**
 ```csharp
 public DateTime EndDateTime;
+```
 [只读]  
 **测量工作代码在工作线程上运行的总实际时间 (墙钟时间),**  
 **不包括等待外部 I/O 或线程挂起的时间.**  
