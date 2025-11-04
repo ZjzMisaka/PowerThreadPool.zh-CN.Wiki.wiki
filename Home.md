@@ -22,7 +22,7 @@ powershell -File build.ps1 -Version {Version}
 
 ## 入门
 ### 开箱即用: 执行一个简单的任务
-PTP的设计是开箱即用的. 对于简单的工作无需任何复杂的配置即可上手.  
+PTP的设计是开箱即用的. 对于简单的任务无需任何复杂的配置即可上手.  
 ```csharp
 PowerPool powerPool = new PowerPool();
 // Sync
