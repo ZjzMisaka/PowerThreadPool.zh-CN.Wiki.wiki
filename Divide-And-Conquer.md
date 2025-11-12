@@ -1,19 +1,19 @@
 ## D&C (分治任务) 的基础配置
 
 对多数分治 (D&C) 工作负载, 建议使用: 
-- LIFO 排队 (越接近递归前沿的任务先执行) 
+- Deque 排队 (越接近递归前沿的任务先执行) 
 - 单项窃取 (降低缓存抖动, 减少任务乒乓) 
 
 示例: 
 ```csharp
 PowerPoolOption options = new PowerPoolOption
 {
-    QueueType = QueueType.LIFO,
+    QueueType = QueueType.Deque,
     StealOneWorkOnly = true,
 };
 ```
 
-- QueueType = LIFO 偏向深度优先执行, 这通常对分治递归树更有利. 
+- QueueType = Deque 偏向深度优先执行, 这通常对分治递归树更有利. 
 - StealOneWorkOnly = true 倡导窃取步骤 "窄而可预测" , 与递归拆分相契合. 
 
 ## 针对每个任务的调度: WorkPlacementPolicy
@@ -161,7 +161,7 @@ var results = grp.Fetch<long>(removeAfterFetch: false, helpWhileWaiting: true);
 
 ## 实用信息
 
-- 对递归密集的任务, 使用 QueueType.LIFO + PreferLocalWorker. 
+- 对递归密集的任务, 使用 QueueType.Deque + PreferLocalWorker. 
 - 每次拆分最多只入队一侧, 另一侧就地计算, 以限制入队量. 
 - 在分治流程中的阻塞等待与获取操作, 一律设置 helpWhileWaiting: true. 
 - 使用 StealOneWorkOnly = true, 避免在线程之间移动过多任务. 
@@ -178,5 +178,5 @@ var results = grp.Fetch<long>(removeAfterFetch: false, helpWhileWaiting: true);
 
 不该做: 
 - 不要在每一层无差别地同时入队两个分支, 优先采用 "单侧入队 + 单侧就地计算" . 
-- 对于深度递归的分治, 不要设置 QueueType = FIFO, 除非有明确理由, LIFO 通常更好. 
+- 对于深度递归的分治, 不要设置 QueueType = FIFO, 除非有明确理由, Deque 通常更好. 
 - 不要忘记传递 helpWhileWaiting: true, 否则会错失协作推进带来的收益. 
