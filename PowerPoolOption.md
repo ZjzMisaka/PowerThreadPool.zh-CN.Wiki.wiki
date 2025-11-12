@@ -27,7 +27,7 @@ Action<ExecuteResult<object>> DefaultCallback;
 ```csharp
 bool StartSuspended;
 ```
-**先进先出 (FIFO) 或 后进先出 (LIFO).**
+**先进先出 (FIFO) 或 后进先出 (LIFO) 或 双端队列 (Deque).**
 ```csharp
 QueueType QueueType;
 ```
@@ -66,6 +66,6 @@ bool EnforceDequeOwnership;
 
 ## 枚举
 ```csharp
-enum QueueType { FIFO, LIFO };
+enum QueueType { FIFO, LIFO, Deque };
 enum WorkIDType { LongIncrement, Guid };
 ```
