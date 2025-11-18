@@ -47,6 +47,10 @@ bool ShouldStoreResult;
 ```csharp
 WorkPlacementPolicy WorkPlacementPolicy;
 ```
+**表示Post异步续体时是否自动检查任务是否停止.**
+```csharp
+bool AutoCheckStopOnAsyncTask;
+```
 
 ## 枚举
 ```csharp
