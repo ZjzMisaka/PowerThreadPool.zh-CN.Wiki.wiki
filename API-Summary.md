@@ -56,10 +56,19 @@
 |RemoveGroupRelation(string parentGroup, string childGroup = null)|移除组关系. |是否成功|
 |ResetGroupRelation()|重置组关系. |-|
 |For(int start, int end, Action<int> body, int step = 1, string groupName = null)|创建一个并行循环, 执行从 start 到 end 的迭代. |组对象|
+|ForAsync(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)|创建一个并行循环, 执行从 start 到 end 的迭代. |组对象|
 |For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null)|创建一个并行循环, 执行从 start 到 end 的迭代. |组对象|
+|ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)|创建一个并行循环, 执行从 start 到 end 的迭代. |组对象|
 |For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)|创建一个并行循环, 执行从 start 到 end 的迭代. |组对象|
+|ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)|创建一个并行循环, 执行从 start 到 end 的迭代. |组对象|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
+|ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
+|ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
+|Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|监控一个可观察的集合（observable collection）并通过指定的操作处理集合中的每个元素.|Group object|
+|WatchAsync<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|监控一个可观察的集合（observable collection）并通过指定的操作处理集合中的每个元素.|Group object|
+|StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|停止监控可观察集合的变化.||
+|ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|强制停止监控可观察集合的变化.||
 |Start()|开始运行线程池 (仅当PowerPoolOption.StartSuspended为true时)||
 |ClearResultStorage()|清除结果存储区. |-|
 |ClearResultStorage(WorkID workID)|清除指定任务 ID 的结果存储区. |-|
