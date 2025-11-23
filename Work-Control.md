@@ -16,7 +16,7 @@
 阻塞并获取任务结果, 可以使用 `work id(s)` 或 `谓词函数`, `CancellationToken` 以及 `获取后从存储中移除结果标志`, `等待时协助标志` 作为参数.   
 **Cancel(...)**  
 取消尚未开始的任务, 可以使用 `work id(s)` 作为参数.   
-**PauseIfRequested()**  
+**PauseIfRequested\[Async\]()**  
 在任务逻辑中插入一个暂停点.   
 **StopIfRequested(...)**  
 在任务逻辑中插入一个停止点, 可以使用 `在停止过程前执行的函数` 作为参数.   
@@ -73,7 +73,7 @@ PowerThreadPool 封装了 `CancellationTokenSource` 和 `ManualResetEvent` 的�
 #### 协作控制
 
 可以在任务逻辑中插入 `PauseIfRequested()`, `StopIfRequested(...)` 或 `CheckIfRequestedStop()` (例如在循环或耗时逻辑的节点中), 以管理执行流程. 当调用 Pause, Resume 或 Stop 函数时, 逻辑将在预期位置暂停, 恢复或停止. 使用任务 ID 作为这些函数的参数可以确保其他任务不受影响.   
-- **PauseIfRequested()**：在任务逻辑中调用此函数, 当用户调用 Pause(...) 时, 任务将在此处暂停.   
+- **PauseIfRequested\[Async\]()**：在任务逻辑中调用此函数, 当用户调用 Pause(...) 时, 任务将在此处暂停.   
 - **StopIfRequested(Func\<bool\> beforeStop = null)**：在任务逻辑中调用此函数, 当用户调用 Stop(...) 时, 任务将在此处停止.   
   为了退出逻辑, 该函数将抛出 `PowerThreadPool.Exceptions.WorkStopException`. `WorkStopException` 仅用于停止任务, 不要捕获它, 因为 PowerThreadPool 会处理它.   
   如果你希望在停止之前执行某些操作 (例如释放一些非托管资源)或在某些情况下阻止停止, 建议使用参数 `beforeStop`.   
