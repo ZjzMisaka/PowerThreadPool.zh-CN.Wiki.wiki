@@ -9,7 +9,7 @@ string Group;
 ```
 **任务允许运行的最长时间, 超过此时间将被终止.**
 ```csharp
-TimeoutOption Timeout;
+TimeoutOption TimeoutOption;
 ```
 **任务完成执行时调用的回调函数.**
 ```csharp
