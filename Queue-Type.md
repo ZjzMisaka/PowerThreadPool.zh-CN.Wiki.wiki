@@ -1,5 +1,5 @@
-## 先进先出 | 后进先出
-通过设置 `QueueType`, 你可以决定线程池是以先进先出 (FIFO) 还是后进先出 (LIFO) 的方式运行, 以满足各种业务需求.   
+## 先进先出 | 后进先出 | 双端队列
+通过设置 `QueueType`, 你可以决定线程池是以先进先出 (FIFO) 还是后进先出 (LIFO) 还是双端队列 (Deque) 的方式运行, 以满足各种业务需求.   
 默认值是 FIFO.   
 ```csharp
 powerPool.PowerPoolOption = new PowerPoolOption()
@@ -30,3 +30,8 @@ T Steal();
 ```csharp
 T Discard();
 ```
+
+## EnforceDequeOwnership
+如果你使用了`QueueType.Deque`或者类似的约定了端拥有者线程的自定义队列, 请将`PowerPoolOption.EnforceDequeOwnership`设为`true`.  
+这个属性控制线程池是否强制执行双端队列的所有权规则 (只有所有者可以在底部进行操作, 其他线程从顶部窃取).  
+由于自定义队列不可预测, PTP统一不对 "`EnforceDequeOwnership`是否被正确设置" 进行自动判断, 用户需要自行判断是否启用此选项 (即使你选择了`QueueType.Deque`, PTP也不会进行自动判断或帮你设定).
