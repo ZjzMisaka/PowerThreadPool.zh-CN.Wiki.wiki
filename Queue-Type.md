@@ -34,4 +34,4 @@ T Discard();
 ## EnforceDequeOwnership
 如果你使用了`QueueType.Deque`或者类似的约定了端拥有者线程的自定义队列, 请将`PowerPoolOption.EnforceDequeOwnership`设为`true`.  
 这个属性控制线程池是否强制执行双端队列的所有权规则 (只有所有者可以在底部进行操作, 其他线程从顶部窃取).  
-由于自定义队列不可预测, PTP统一不对 "`EnforceDequeOwnership`是否被正确设置" 进行自动判断, 用户需要自行判断是否启用此选项 (即使你选择了`QueueType.Deque`, PTP也不会进行自动判断或帮你设定).
+由于自定义队列不可预测, PTP统一不对 "`EnforceDequeOwnership`是否被正确设置" 进行自动判断, 用户需要自行判断是否启用此选项 ** (即使你选择了`QueueType.Deque`, PTP也不会进行自动判断或帮你设定).**
