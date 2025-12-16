@@ -11,6 +11,14 @@ powerPool.PowerPoolOption = new PowerPoolOption()
 ## 自定义
 如果设置了 `PowerPoolOption.CustomQueueFactory`, 无论是否设置了 `QueueType`, `PowerThreadPool` 都会使用自定义队列类型的实例来管理工作项.   
 自定义队列类型必须继承自 `IStealablePriorityCollection<WorkItemBase>` 接口, 该接口包含以下三个函数.   
+
+### Properties
+**控制线程池是否强制执行双端队列的所有权规则 (只有所有者可以在底部进行操作, 其他线程从顶部窃取).**  
+如果你使用了约定了端拥有者线程的自定义队列, 请在构造函数初始化时将`EnforceDequeOwnership`设为`true`.  
+```csharp
+bool EnforceDequeOwnership { get; }
+```
+
 ### 函数
 **在集合中设置一个具有指定优先级的项.**  
 ```csharp
