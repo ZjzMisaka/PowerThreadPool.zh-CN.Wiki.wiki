@@ -59,10 +59,6 @@ bool StealOneWorkOnly;
 ```csharp
 bool EnableStatisticsCollection;
 ```
-**控制线程池是否强制执行双端队列的所有权规则 (只有所有者可以在底部进行操作, 其他线程从顶部窃取).**
-```csharp
-bool EnforceDequeOwnership;
-```
 
 ## 枚举
 ```csharp
