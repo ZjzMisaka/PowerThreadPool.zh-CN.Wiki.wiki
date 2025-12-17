@@ -15,7 +15,7 @@ TimeoutOption TimeoutOption;
 ```csharp
 Action<ExecuteResult<TResult>> Callback;
 ```
-**任务的优先级. 优先级较高的任务 (由较小的数值表示) 将优先执行.**
+**任务的优先级. 优先级较高的任务 (由较大的数值表示) 将优先执行.**
 ```csharp
 int WorkPriority;
 ```
