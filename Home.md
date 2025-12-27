@@ -97,8 +97,13 @@ WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
 WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
 WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
 ```
-- 星号 (*) 表示可选参数，可以是WorkOption或委托 (`Action<ExecuteResult<object>>` or `Action<ExecuteResult<TResult>>`), 取决于第一个参数是Action还是Func. 
-- 在省略号 (…) 处, 最多可以提供五个泛型参数. 
+
+#### Asterisk`*`
+1. `WorkOption` | `WorkOption<T>`: 用于自定义任务行为的选项. 
+2. `Action<ExecuteResult<T>>`: 在任务执行完成后执行的回调. 
+
+#### ellipses`...`
+1. 最多可以提供五个泛型参数.
 
 ## 更多
 [测试与性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison)  
