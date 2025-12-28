@@ -98,11 +98,11 @@ WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
 WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
 ```
 
-#### 星号`*`
+#### 星号 `*`
 1. `WorkOption` | `WorkOption<T>`: 用于自定义任务行为的选项. 
 2. `Action<ExecuteResult<T>>`: 在任务执行完成后执行的回调. 
 
-#### 省略号`...`
+#### 省略号 `...`
 1. 最多可以提供五个泛型参数.
 
 ## 更多
