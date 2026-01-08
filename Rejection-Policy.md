@@ -9,7 +9,7 @@
 | **AbortPolicy**         | 线程池拒绝新工作, 并抛出 `WorkRejectedException` 异常.                                  |
 | **CallerRunsPolicy**    | 调用线程同步执行该工作.                                                                |
 | **DiscardPolicy**       | 新的工作项会被简单地丢弃而丢失.                                                       |
-| **DiscardOldestPolicy** | 线程队列中最早的任务被丢弃, 为新任务腾出空间.                                        |
+| **DiscardQueuedPolicy** | 已被入队的任务被丢弃, 为新任务腾出空间.                                        |
 
 ---
 
@@ -42,14 +42,14 @@
 - **效果:**  
   任务丢失, **调用方不会收到通知**. 
 
-### 4. DiscardOldestPolicy
+### 4. DiscardQueuedPolicy
 
 - **行为:**  
-  线程队列中最早的任务会被移除 (丢弃) , 新任务插入其位置. 
+  已被入队的任务会被移除 (丢弃) , 新任务插入其位置. 
 - **典型使用场景:**  
   当新任务比旧任务更重要时非常有用, 例如UI状态更新或最新传感器值. 
 - **效果:**  
-  最旧的队列任务被丢弃, 新任务被入队. 
+  最旧的队列任务被丢弃, 新任务被入队. 丢弃规则取决于队列实现, 例如基于优先级. 
 
 ---
 
@@ -60,7 +60,7 @@
 
 - `ThreadQueueLimit` (int):  
   每个线程允许排队的最大任务数, 超过后触发拒绝策略. 
-- `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardOldestPolicy`):  
+- `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardQueuedPolicy`):  
   指定采用哪种拒绝策略. 
 
 **示例:**  
@@ -80,12 +80,12 @@ var pool = new PowerPool(options);
 
 ## 策略总结表
 
-| 策略名称             | 抛出异常 | 静默丢弃 | 调用方执行 | 丢弃最老任务 | 提交线程阻塞 |
+| 策略名称             | 抛出异常 | 静默丢弃 | 调用方执行 | 丢弃已入队任务 | 提交线程阻塞 |
 |---------------------|:--------:|:--------:|:------------:|:--------------:|:--------------:|
 | AbortPolicy         | √       | ×       | ×           | ×             | ×             |
 | CallerRunsPolicy    | ×       | ×       | √           | ×             | √             |
 | DiscardPolicy       | ×       | √       | ×           | ×             | ×             |
-| DiscardOldestPolicy | ×       | ×       | ×           | √             | ×             |
+| DiscardQueuedPolicy | ×       | ×       | ×           | √             | ×             |
 
 ---
 
@@ -94,7 +94,7 @@ var pool = new PowerPool(options);
 - 对于关键工作负载且不能接受任务丢失时, 使用 **AbortPolicy**. 
 - 使用 **CallerRunsPolicy** 提供背压, 避免无限制排队. 
 - 仅对非关键或冗余任务使用 **DiscardPolicy**. 
-- 当最新任务最重要时, 使用 **DiscardOldestPolicy**. 
+- 当希望保留当前的任务时, 使用 **DiscardQueuedPolicy**. 
 
 ---
 
