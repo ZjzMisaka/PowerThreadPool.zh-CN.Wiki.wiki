@@ -49,7 +49,7 @@
 |Cancel()|取消所有未开始运行的任务. |-|
 |Cancel(WorkID id)|取消指定 ID 的任务 (如果任务尚未开始运行) . |是否成功|
 |GetGroup()|获取组对象. |组对象|
-|GetGroupMemberList()|获取组的所有成员. |任务 ID 列表|
+|GetGroupMemberSet()|获取组的所有成员. |任务 ID 列表|
 |AddWorkToGroup(string groupName, WorkID workID)|将任务添加到组. |如果任务不存在则返回 false. <br />修改 WorkOption.Group. |
 |RemoveWorkFromGroup(string groupName, WorkID workID)|从组中移除任务. |如果任务或组不存在, 或任务不属于该组, 则返回 false. |
 |SetGroupRelation(string parentGroup, string childGroup)|设置组关系. |-|
