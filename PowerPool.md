@@ -230,7 +230,7 @@ List<WorkID> Cancel(IEnumerable<WorkID> idList);
 ### 组
 ```csharp
 Group GetGroup(string groupName);
-IEnumerable<WorkID> GetGroupMemberList(string groupName);
+ConcurrentSet<WorkID> GetGroupMemberSet(string groupName);
 bool AddWorkToGroup(string groupName, WorkID workID);
 bool RemoveWorkFromGroup(string groupName, WorkID workID);
 void SetGroupRelation(string parentGroup, string childGroup);
