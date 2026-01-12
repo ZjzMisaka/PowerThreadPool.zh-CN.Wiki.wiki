@@ -11,7 +11,7 @@ powerPool.QueueWorkItem(() =>
 这样, 通过已经设置的组可以批量控制任务的执行.   
 ```csharp
 powerPool.GetGroup("GroupName").Wait();
-powerPool.Wait(powerPool.GetGroupMemberList("GroupName"));
+powerPool.Wait(powerPool.GetGroupMemberSet("GroupName"));
 ```
 
 ### 组对象
