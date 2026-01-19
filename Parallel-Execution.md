@@ -5,30 +5,30 @@
 
 ### 重载
 1. `For(int start, int end, Action<int> body, int step = 1, string groupName = null)`  
-    `For(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync(int start, int end, Func<int, Task> body, int step = 1, string groupName = null)`  
     执行从`start`到`end`的循环, 并对每个索引执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, (i) => DoSomething(i)).Wait();
-    powerPool.For(0, 10, async (i) => await DoSomething(i)).Wait();
+    powerPool.ForAsync(0, 10, async (i) => await DoSomething(i)).Wait();
     // Do something after loop
     ```
 2. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource> body, int step = 1, string groupName = null)`  
-    `For<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, Task> body, int step = 1, string groupName = null)`  
     在集合上执行从`start`到`end`的循环, 对每个元素执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, list, (item) => DoSomething(item)).Wait();
-    powerPool.For(0, 10, list, async (item) => await DoSomething(item)).Wait();
+    powerPool.ForAsync(0, 10, list, async (item) => await DoSomething(item)).Wait();
     // Do something after loop
     ```
 3. `For<TSource>(int start, int end, IList<TSource> source, Action<TSource, int> body, int step = 1, string groupName = null)`  
-    `For<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)`  
+    `ForAsync<TSource>(int start, int end, IList<TSource> source, Func<TSource, int, Task> body, int step = 1, string groupName = null)`  
     在集合上执行从`start`到`end`的循环，对每个元素及其索引执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.For(0, 10, list, (item, i) => DoSomething(item, i)).Wait();
-    powerPool.For(0, 10, list, async(item, i) => await DoSomething(item, i)).Wait();
+    powerPool.ForAsync(0, 10, list, async(item, i) => await DoSomething(item, i)).Wait();
     // Do something after loop
     ```
 
@@ -48,21 +48,21 @@
 
 ### 重载
 1. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource> body, string groupName = null)`  
-    `ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)`  
+    `ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)`  
     在集合上执行一个循环, 对每个元素执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.ForEach(list, (item) => DoSomething(item)).Wait();
-    powerPool.ForEach(list, async (item) => await DoSomething(item)).Wait();
+    powerPool.ForEachAsync(list, async (item) => await DoSomething(item)).Wait();
     // Do something after loop
     ```
 2. `ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)`  
-    `ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)`  
+    `ForEachAsync<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)`  
     在集合上执行一个循环, 对每个元素及其索引执行指定的操作.  
     ```csharp
     // Do something before loop
     powerPool.ForEach(list, (item, i) => DoSomething(item, i)).Wait();
-    powerPool.ForEach(list, async (item, i) => await DoSomething(item, i)).Wait();
+    powerPool.ForEachAsync(list, async (item, i) => await DoSomething(item, i)).Wait();
     // Do something after loop
     ```
 
@@ -81,12 +81,12 @@
 
 ### 重载
 1. `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
-    `Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
+    `WatchAsync<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)`  
    监控一个可观察的集合（observable collection）并通过指定的操作处理集合中的每个元素. 
    ```csharp
    // Watch 之前的操作
    powerPool.Watch(collection, (i) => Dosomething(i));
-   powerPool.Watch(collection, async (i) => await Dosomething(i));
+   powerPool.WatchAsync(collection, async (i) => await Dosomething(i));
    // Watch 之后的操作
    ```
 
