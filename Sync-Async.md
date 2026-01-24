@@ -1,7 +1,7 @@
 PowerThreadPool原生支持同步与异步任务, 实现了同步-异步任务无缝混排, 对同步与异步任务的生命周期和结果有一致的控制方式与结果获取.  
 
 ### 同步任务
-PowerThreadPool 允许通过[QueueWorkItem函数](PowerPool#queueworkitem) 实现多种方式的同步任务提交, 包括无参/有参的 Action, Func, 支持泛型参数和返回值.  
+PowerThreadPool 允许通过[QueueWorkItem函数](PowerPool#queueworkitemasync%20(同步任务)) 实现多种方式的同步任务提交, 包括无参/有参的 Action, Func, 支持泛型参数和返回值.  
 ```csharp
 powerPool.QueueWorkItem(() =>
 {
@@ -10,9 +10,9 @@ powerPool.QueueWorkItem(() =>
 ```
 
 ### 异步任务
-PowerThreadPool 原生支持 `Task` 或 `Task<TResult>` 类型的异步任务, 可通过 [QueueWorkItemAsync函数](PowerPool#queueworkitemasync) 提交异步任务  
+PowerThreadPool 原生支持 `Task` 或 `Task<TResult>` 类型的异步任务, 可通过 [QueueWorkItem函数](PowerPool#queueworkitemasync%20(异步任务)) 提交异步任务  
 ```csharp
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     await Task.Delay(1000);
 });
@@ -25,6 +25,6 @@ PowerThreadPool 能够将异步任务像同步任务一样纳入线程池的统�
 可以在 PowerThreadPool 中同时混合同步与异步任务, 统一管理. 例如: 
 ```csharp
 powerPool.QueueWorkItem(() => {/*同步任务*/});
-powerPool.QueueWorkItemAsync(async () => {/*异步任务*/});
+powerPool.QueueWorkItem(async () => {/*异步任务*/});
 ```
 所有任务都可以通过一致的接口进行暂停, 恢复, 取消, 分组, 结果收集等操作. 

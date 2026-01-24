@@ -31,7 +31,7 @@ powerPool.QueueWorkItem(() =>
     // Do something
 });
 // Async
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     // Do something
     // await ...;
@@ -51,7 +51,7 @@ powerPool.QueueWorkItem(() =>
     // Callback of the work
 });
 // Async
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     // Do something
     // await ...;
@@ -74,7 +74,7 @@ powerPool.QueueWorkItem(() =>
     // Some options
 });
 // Async
-powerPool.QueueWorkItemAsync(async () =>
+powerPool.QueueWorkItem(async () =>
 {
     // Do something
     // await ...;
@@ -86,16 +86,20 @@ powerPool.QueueWorkItemAsync(async () =>
 
 ### 参考
 ``` csharp
+// Sync
 WorkID QueueWorkItem<T1, ...>(Action<T1, ...> action, T1 param1, ..., *);
 WorkID QueueWorkItem(Action action, *);
 WorkID QueueWorkItem(Action<object[]> action, object[] param, *);
 WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., TResult> function, T1 param1, ..., *);
 WorkID QueueWorkItem<TResult>(Func<TResult> function, *);
 WorkID QueueWorkItem<TResult>(Func<object[], TResult> function, object[] param, *);
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, *);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, *);
-WorkID QueueWorkItemAsync(Func<Task> asyncFunc, out Task task, *);
-WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<ExecuteResult<TResult>> task, *);
+// Async
+WorkID QueueWorkItem<T1, ...>(Func<T1, ..., Task> asyncFunc, T1 param1, ..., _, *);
+WorkID QueueWorkItem(Func<Task> asyncFunc, _, *);
+WorkID QueueWorkItem(Func<object[], Task> asyncFunc, object[] param, _, *);
+WorkID QueueWorkItem<T1, ..., TResult>(Func<T1, ..., Task<TResult>> asyncFunc, T1 param1, ..., _, *);
+WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, _, *);
+WorkID QueueWorkItem<TResult>(Func<object[], Task<TResult>> asyncFunc, object[] param, _, *);
 ```
 
 #### 星号 `*`
@@ -104,6 +108,9 @@ WorkID QueueWorkItemAsync<TResult>(Func<Task<TResult>> asyncFunc, out Task<Execu
 
 #### 省略号 `...`
 1. 最多可以提供五个泛型参数.
+
+#### 下划线 `_`
+1. 一个`out`参数（`Task` | `Task<ExecuteResult<TResult>>`）, 它返回一个异步执行的`Task`表示`asyncFunc`任务
 
 ## 更多
 [测试与性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison)  
