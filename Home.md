@@ -14,12 +14,13 @@
 一个全面且高效的低竞争线程池, 用于管理同步和异步工作负载. 它提供精细的工作控制, 灵活的并发性和健壮的错误处理.  
 
 ## 状态
-该项目目前是.NET基金会的种子项目. 也即它是一个由基金会​​支持的 "新兴" 项目, 旨在促进社区生态的发展. 
+该项目目前是.NET基金会的种子项目. 也即它是一个基金会​​的 "新兴" 项目, 旨在促进社区生态的发展. 
 
-## 打包
-```ps1
-powershell -File build.ps1 -Version {Version}
-```
+## 为什么使用PTP
+1. 提供跨越整个任务生命周期的丰富, 极细粒度的控制原语.  
+2. 提供原生的异步支持. PTP在不牺牲异步语义和本质特性的前提下直接管理异步任务的所有延续, 而非仅仅对`Task.Run`进行简单封装.  
+3. 通过统一的接口赋予异步任务与同步任务完全一致的控制特性, 实现了同步与异步工作负载无感, 无缝的交错执行.  
+4. 采用了CAS, 工作窃取和启发式状态算法等优化手段. 这在实现高级功能的同时保持了接近原生线程池的性能, 从而将二次封装带来的开销降至最低.  
 
 ## 安装
 如果你想在项目中使用PowerThreadPool, 可以 [直接从Nuget安装](https://www.nuget.org/packages/PowerThreadPool/) PTP.  
@@ -107,16 +108,17 @@ WorkID QueueWorkItem<TResult>(Func<Task<TResult>> asyncFunc, _, *);
 WorkID QueueWorkItem<TResult>(Func<object[], Task<TResult>> asyncFunc, object[] param, _, *);
 ```
 
-#### 星号 `*`
-1. `WorkOption` | `WorkOption<T>`: 用于自定义任务行为的选项. 
-2. `Action<ExecuteResult<T>>`: 在任务执行完成后执行的回调. 
+|通配符|说明|
+|----|----|
+|*|`WorkOption` \| `WorkOption<T>`: 用于自定义任务行为的选项. <br>`Action<ExecuteResult<T>>`: 在任务执行完成后执行的回调.|
+|...|最多可以提供五个泛型参数.|
+|_|一个`out`参数（`Task` | `Task<ExecuteResult<TResult>>`）, 它返回一个异步执行的`Task`表示`asyncFunc`任务|
 
-#### 省略号 `...`
-1. 最多可以提供五个泛型参数.
-
-#### 下划线 `_`
-1. 一个`out`参数（`Task` | `Task<ExecuteResult<TResult>>`）, 它返回一个异步执行的`Task`表示`asyncFunc`任务
+## 打包
+```ps1
+powershell -File build.ps1 -Version {Version}
+```
 
 ## 更多
-[测试与性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison)  
+[测试与性能分析](Testing-And-Performance-Analysis) | [特性比较](Feature-Comparison) | [知识库](https://github.com/ZjzMisaka/PowerThreadPool/issues?q=is%3Aissue%20label%3A%22knowledge%20base%22)  
 **参与**: [加入成长中的社区](https://github.com/ZjzMisaka/PowerThreadPool/discussions/258)  
