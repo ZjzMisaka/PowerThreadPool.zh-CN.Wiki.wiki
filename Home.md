@@ -112,7 +112,7 @@ WorkID QueueWorkItem<TResult>(Func<object[], Task<TResult>> asyncFunc, object[] 
 |----|----|
 |*|`WorkOption` \| `WorkOption<T>`: 用于自定义任务行为的选项. <br>`Action<ExecuteResult<T>>`: 在任务执行完成后执行的回调.|
 |...|最多可以提供五个泛型参数.|
-|_|一个`out`参数（`Task` | `Task<ExecuteResult<TResult>>`）, 它返回一个异步执行的`Task`表示`asyncFunc`任务|
+|_|一个`out`参数（`Task` \| `Task<ExecuteResult<TResult>>`）, 它返回一个异步执行的`Task`表示`asyncFunc`任务|
 
 ## 打包
 ```ps1
