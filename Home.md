@@ -17,7 +17,7 @@
 该项目目前是.NET基金会的种子项目. 也即它是一个基金会​​的 "新兴" 项目, 旨在促进社区生态的发展. 
 
 ## 架构
-<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Architecture"><img alt="image" src="https://github.com/user-attachments/assets/7bc82a85-b16a-4f8a-84cf-d13249c69586" /></a>
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Architecture" title="Architecture PlantUML Code"><img alt="image" src="https://github.com/user-attachments/assets/7bc82a85-b16a-4f8a-84cf-d13249c69586" /></a>
 
 ## 为什么使用PTP
 1. 提供跨越整个任务生命周期的丰富, 极细粒度的控制原语.  
