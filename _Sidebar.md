@@ -32,9 +32,12 @@
 - [运行时状态](Runtime-Status)
 - [运行计时器](Running-Timer)
 - [队列类型 (先进先出 | 后进先出 | 双端队列 | 自定义)](Queue-Type)
-- [内部设计: 状态机](State-Machine)
-- [内部设计: 负载均衡](https://en.wikipedia.org/wiki/Work_stealing)
-- [内部设计: 低争用设计](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
+
+### 内部设计
+- [状态机](State-Machine)
+- [启发式防抖算法](Heuristic-Debounce-Algorithm)
+- [负载均衡](https://en.wikipedia.org/wiki/Work_stealing)
+- [低争用设计](https://en.wikipedia.org/wiki/Non-blocking_algorithm)
  
 ### [API总览](API-Summary)  
 **核心**
