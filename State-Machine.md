@@ -49,7 +49,7 @@ PTP的状态机基本 (实际上是全部) 仅在意其最终状态, 因此无�
 |----|----|----|----|
 |当入队新任务时|Running (CAS)|CAS用作先前状态判断, 失败无影响. 若CAS前为Idle则初始化, 否则仅入队或放入DAC Inbox.||
 |当需要自然销毁线程时|ToBeDisposed (CAS)|恢复CanGetWork状态并跳过|CanGetWork=Disabled|
-|当线程数量超限需要销毁线程时|ToBeDisposed||CanDeleteRedundantWorker=NotAllowed&&CanGetWork=Disabled|
+|当线程数量超限需要销毁线程时|ToBeDisposed||CanDeleteRedundantWorker=NotAllowed<br>&<br>CanGetWork=Disabled|
 |当真正进入Idle状态时|Idle||CanGetWork=ToBeDisabled|
 |当创建帮助执行的临时Worker时|Running|||
 |当结束帮助执行的临时Worker时|Idle|||
