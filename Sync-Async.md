@@ -26,7 +26,7 @@ PowerThreadPool 能够将异步任务像同步任务一样纳入线程池的统�
 异步任务的全部功能与同步任务完全一致. PowerThreadPool 对异步任务的一致管理不会牺牲异步的本质特性, 但它会让异步任务的调度和生命周期受到线程池的统一管理, 实现了 "统一入口, 统一控制" . 不过, 这种统一管理下, 异步任务的 "线程无关性" 依然保留, 不会变成同步阻塞执行, 也不会强行把异步任务塞进线程池线程执行主逻辑.  
 
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Async-Swimlane-Diagram" title="Async Swimlane Diagram">
-<img alt="image" src="https://github.com/user-attachments/assets/6962867f-3f46-4160-a0d9-2388407fe2c6" />
+<img src="https://github.com/user-attachments/assets/f1ee50e1-555c-49f1-bb82-f57deaaeba13" />
 </a>
 
 ### 混合执行
