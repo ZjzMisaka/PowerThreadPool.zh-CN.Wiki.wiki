@@ -1,7 +1,7 @@
 PowerThreadPool原生支持同步与异步任务, 实现了同步-异步任务无缝混排, 对同步与异步任务的生命周期和结果有一致的控制方式与结果获取.  
 
-<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/PTP-Managed-Zone" title="PTP Managed Zone">
-<img alt="image" src="https://github.com/user-attachments/assets/f4d9cf19-7a38-41bc-85ad-f92438943b41" />
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Sync-Async-PlantUML" title="Sync Async PlantUML">
+<img alt="image" src="https://github.com/user-attachments/assets/149e4312-766b-45cd-98bf-96982f46f812" />
 </a>
 
 ### 同步任务
@@ -21,6 +21,11 @@ powerPool.QueueWorkItem(async () =>
     await Task.Delay(1000);
 });
 ```
+
+<a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/PTP-Managed-Zone" title="PTP Managed Zone">
+<img alt="image" src="https://github.com/user-attachments/assets/f4d9cf19-7a38-41bc-85ad-f92438943b41" />
+</a>
+
 PowerThreadPool 能够将异步任务像同步任务一样纳入线程池的统一管理体系, 包括调度, 等待, 分组, 结果收集, 取消, 暂停, 恢复与异常处理等等. 这极大地简化了 .NET 多线程和异步场景下的复杂性, 让开发者无需关注异步细节, 专注于业务逻辑.  
 
 异步任务的全部功能与同步任务完全一致. PowerThreadPool 对异步任务的一致管理不会牺牲异步的本质特性, 但它会让异步任务的调度和生命周期受到线程池的统一管理, 实现了 "统一入口, 统一控制" . 不过, 这种统一管理下, 异步任务的 "线程无关性" 依然保留, 不会变成同步阻塞执行, 也不会强行把异步任务塞进线程池线程执行主逻辑.  
