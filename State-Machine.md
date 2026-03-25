@@ -53,7 +53,7 @@ PTP的状态机基本 (实际上是全部) 仅在意其最终状态, 因此无�
 |当真正进入Idle状态时|Idle||CanGetWork=ToBeDisabled|
 |当创建帮助执行的临时Worker时|Running|||
 |当结束帮助执行的临时Worker时|Idle|||
-|当开始强制停止时|ToBeDisposed (CAS)|||
+|当开始强制停止时|ToBeDisposed|||
 
 ### CanDispose
 
