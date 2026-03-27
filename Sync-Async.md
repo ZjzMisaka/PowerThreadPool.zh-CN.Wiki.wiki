@@ -1,7 +1,7 @@
 PowerThreadPool原生支持同步与异步任务, 实现了同步-异步任务无缝混排, 对同步与异步任务的生命周期和结果有一致的控制方式与结果获取.  
 
 <a href="https://github.com/ZjzMisaka/PowerThreadPool/wiki/Sync-Async-PlantUML" title="Sync Async PlantUML">
-<img alt="image" src="https://github.com/user-attachments/assets/149e4312-766b-45cd-98bf-96982f46f812" />
+<img alt="image" src="https://github.com/user-attachments/assets/37266939-7d9b-4378-8331-c34763ea18a6" />
 </a>
 
 ### 同步任务
