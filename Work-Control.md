@@ -81,7 +81,9 @@ PowerThreadPool 封装了 `CancellationTokenSource` 和 `ManualResetEvent` 的�
   如果不希望以这种方式退出逻辑, 也可以使用 `CheckIfRequestedStop`.   
 - **CheckIfRequestedStop()**：在任务逻辑中调用此函数, 以检查是否已请求停止 (如果用户调用了 Stop(...)).   
   当返回 true 时, 你可以执行一些预处理操作 (如释放非托管资源), 然后安全地退出逻辑. 根据情况, 你甚至可以选择忽略停止请求.   
-  以这种方式停止任务不会触发 `WorkStopped` 事件, 而是被视为任务已正常完成. 
+  以这种方式停止任务不会触发 `WorkStopped` 事件, 而是被视为任务已正常完成.  
+- **CancellationToken**：使用返回`CancellationToken`的重载, 你可以在自己的逻辑中使用, 或者将`CancellationToken`传递给第三方使用.  
+  当调用池范围的`Stop`, 或使用当前Work的id为参数调用`Stop`函数时, 通知都会被正确传递到此`CancellationToken`.  
 
 ```csharp
 WorkID workID = powerPool.QueueWorkItem(() =>
