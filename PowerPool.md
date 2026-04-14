@@ -134,7 +134,17 @@ event EventHandler<WorkCanceledEventArgs> WorkCanceled;
 event EventHandler<ErrorOccurredEventArgs> ErrorOccurred;
 ```
 ## 函数
-**Read the [API Summary](API-Summary) here.**
+**阅读 [API总览](API-Summary).**
+
+QueueWorkItem的重载非常之多, 但这是.net惯用的做法.  
+我希望保持API的强类型, 但也不想引入源生成器, 因此使用空间换取使用便利.  
+考虑到: 
+- [Tuple](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Tuple.cs)
+- [Action](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Action.cs)
+- [Function](https://github.com/dotnet/runtime/blob/main/src/libraries/System.Private.CoreLib/src/System/Function.cs)
+
+都使用了类似的暴力重载方式, 我认为这是无可奈何的.  
+
 ### QueueWorkItem (同步任务)
 ```csharp
 WorkID QueueWorkItem<T1>(Action<T1> action, T1 param1, Action<ExecuteResultBase> callBack = null);
