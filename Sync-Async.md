@@ -35,7 +35,13 @@ PowerThreadPool 能够将异步任务像同步任务一样纳入线程池的统�
 
 PTP做的事情本质上是把异步续体也作为一个`Work`进行管理, 使其继续进入PTP的调度, 控制和统计体系. 这样任务可以享受到暂停, 停止等特性以及`WorkOption`配置在异步任务的每个受管理的续体上继续成立.  
 
-例1. 控制原语:  
+**例1. `WorkOption` 中的设置:**  
+使用PTP可以使任务整体受到优先级管理且正确编排.  
+若使用`Task`封装的话, 通常只能在以下两种不理想策略之间选择:  
+- "仅开始遵守优先级", 这是最常见的普通封装方式, 优先级只决定异步任务的启动顺序，不决定异步任务的延续执行顺序.  
+- "只有优先的任务完成后才能执行次优先的任务, 期间即使优先任务在进行异步IO, 有空闲线程额度, 也无法穿插低优先的任务". 这会导致严重的资源浪费, 破坏`async`的并发价值. 
+
+**例2. 控制原语:**  
 `PauseIfRequested`, `StopIfRequested`这类需要当前`Worker`上下文的控制API, 通常要求在PTP Worker中调用.  
 例如`PauseIfRequested`在无法取得当前`Worker`时会抛出`InvalidOperationException`.  
 ```csharp
@@ -46,15 +52,9 @@ if (!GetCurrentThreadWorker(out worker))
     throw new InvalidOperationException("PauseIfRequested must be called on a PowerPool worker thread.");
 }
 ```
-通过续体管理, 用户可以在自己的异步任务中任何地方调用这些原语, 而不需要烦恼为什么 "明明在传入`QueueWorkItem`的函数内部调用了`PauseIfRequested`, 却抛出了`InvalidOperationException`异常"
+通过续体管理, 用户可以在自己的异步任务中任何地方调用这些原语, 而不需要烦恼为什么 "明明在传入`QueueWorkItem`的函数内部调用了`PauseIfRequested`, 却抛出了`InvalidOperationException`异常" 
 
-例2. `WorkOption` 中的设置:  
-使用PTP可以使任务整体受到优先级管理且正确编排.  
-若使用`Task`封装的话, 通常只能在以下两种不理想策略之间选择:  
-- "仅开始遵守优先级", 这是最常见的普通封装方式, 优先级只决定异步任务的启动顺序，不决定异步任务的延续执行顺序.  
-- "只有优先的任务完成后才能执行次优先的任务, 期间即使优先任务在进行异步IO, 有空闲线程额度, 也无法穿插低优先的任务". 这会导致严重的资源浪费, 破坏`async`的并发价值.  
-
-例3. 执行时间统计:  
+**例3. 执行时间统计:**  
 异步任务被拆成多个在`Worker`上运行的片段后, PTP可以累加这些片段真正占用Worker的时间, 而不是把await外部I/O的等待时间也算入计时.  
 这使得异步任务和同步任务都可以用统一的`ExecuteResult`/`WorkEndedEventArgs`查看执行统计, 同时保留async在等待I/O时不占用线程的特性.  
 
