@@ -23,6 +23,16 @@ powerPool.Wait(powerPool.GetGroupMemberSet("GroupName"));
 ```csharp
 string Name;
 ```
+[Get only]  
+**获取由此组的当前成员的任务ID集合.**
+```csharp
+ConcurrentSet<WorkID> MemberSet;
+```
+[Get only]  
+**获取成员的总数量.**
+```csharp
+int MemberCount;
+```
 
 ### 组控制
 组对象具有以下用于组控制的功能, 类似于 [线程池和任务控制](Work-Control).   
