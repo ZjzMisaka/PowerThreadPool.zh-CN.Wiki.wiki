@@ -23,12 +23,12 @@ powerPool.Wait(powerPool.GetGroupMemberSet("GroupName"));
 ```csharp
 string Name;
 ```
-[Get only]  
+[只读]  
 **获取由此组的当前成员的任务ID集合.**
 ```csharp
 ConcurrentSet<WorkID> MemberSet;
 ```
-[Get only]  
+[只读]  
 **获取成员的总数量.**
 ```csharp
 int MemberCount;
