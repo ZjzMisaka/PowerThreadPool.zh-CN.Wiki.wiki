@@ -98,6 +98,7 @@ PTP的状态机基本 (实际上是全部) 仅在意其最终状态, 因此无�
 |在被工作窃取且成功被窃取时|Allowed|||
 |当需要冻结Worker与其当前持有的Work的关系 (强制停止或取消时) 时|NotAllowed (CAS)|使用自旋直到状态改变. 强制停止与取消均为非阻塞操作, 冻结一定会立即结束, 因此自旋一定是短自旋.||
 |当需要解冻Worker与其当前持有的Work的关系时|Allowed|||
+|当Worker数量超限而被尝试销毁时|Disabled (CAS)|直接跳过|CanDeleteRedundantWorker=NotAllowed&&CanGetWork=Disabled|
 
 ### WorkHeldState
 
