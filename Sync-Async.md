@@ -41,6 +41,49 @@ PTP做的事情本质上是把异步续体也作为一个`Work`进行管理, 使
 - "仅开始遵守优先级", 这是最常见的普通封装方式, 优先级只决定异步任务的启动顺序，不决定异步任务的延续执行顺序.  
 - "只有优先的任务完成后才能执行次优先的任务, 期间即使优先任务在进行异步IO, 有空闲线程额度, 也无法穿插低优先的任务". 这会导致严重的资源浪费, 破坏`async`的并发价值. 
 
+看基准测试: 我构建了一些简单常见的支持优先级编排的线程池实例, 并将其与PTP作比较, 传入一些不同优先级的任务, 并观察其总执行时间与高优先级任务的总执行时间.  
+可以看到总执行时间相等, 但PTP的高优先级任务的总执行时间大约只有其他实现的二分之一乃至三分之一.  
+
+**BenchmarkTotalExecutionTimeOfAllPriorityWork**  
+First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of these 600 tasks.  
+```
+
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+Unknown processor
+.NET SDK 10.0.302
+  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+
+InvocationCount=1  UnrollFactor=1  
+
+```
+| Method                                    | Mean     | Error   | StdDev  | Ratio | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|--------:|--------:|------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 980.9 ms | 0.42 ms | 0.35 ms |  1.00 |    1.7 MB |        0.52 |
+| TestPriorityPropagatedViaPerPriorityLane  | 981.4 ms | 0.95 ms | 0.84 ms |  1.00 |   1.77 MB |        0.54 |
+| TestPriorityPropagatedViaSyncContext      | 980.9 ms | 0.57 ms | 0.48 ms |  1.00 |    1.5 MB |        0.46 |
+| TestPowerThreadPool                       | 982.9 ms | 1.55 ms | 1.37 ms |  1.00 |   3.28 MB |        1.00 |
+
+**BenchmarkTotalExecutionTimeOfHighPriorityWork**  
+First enqueue 50 low priority tasks, then use a loop to enqueue 200 low, medium, and high priority tasks, and compute the total completion time of the 200 high priority tasks.  
+```
+
+BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.32995) (Hyper-V)
+Unknown processor
+.NET SDK 10.0.302
+  [Host]     : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+  Job-VBUYPT : .NET 8.0.28 (8.0.2826.26413), X64 RyuJIT AVX-512F+CD+BW+DQ+VL+VBMI
+
+InvocationCount=1  UnrollFactor=1  
+
+```
+| Method                                    | Mean     | Error    | StdDev    | Ratio | RatioSD | Allocated | Alloc Ratio |
+|------------------------------------------ |---------:|---------:|----------:|------:|--------:|----------:|------------:|
+| TestPriorityNotPropagatedThreadStaticSeed | 969.3 ms | 18.64 ms |  26.13 ms |  2.94 |    0.08 |   1.68 MB |        0.88 |
+| TestPriorityPropagatedViaPerPriorityLane  | 672.2 ms | 51.09 ms | 150.65 ms |  2.04 |    0.45 |   1.32 MB |        0.69 |
+| TestPriorityPropagatedViaSyncContext      | 722.5 ms | 44.80 ms | 132.10 ms |  2.19 |    0.40 |   1.72 MB |        0.90 |
+| TestPowerThreadPool                       | 330.2 ms |  1.24 ms |   1.04 ms |  1.00 |    0.00 |   1.91 MB |        1.00 |
+
 **例2. 控制原语:**  
 `PauseIfRequested`, `StopIfRequested`这类需要当前`Worker`上下文的控制API, 通常要求在PTP Worker中调用.  
 例如`PauseIfRequested`在无法取得当前`Worker`时会抛出`InvalidOperationException`.  
