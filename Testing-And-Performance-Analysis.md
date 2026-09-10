@@ -88,7 +88,7 @@ InvocationCount=1  UnrollFactor=1
 | TestPowerThreadPool | 14.788 ms | 2.1516 ms | 6.3439 ms | 11.714 ms |  4.54 |    1.94 | 1000.0000 |  15.98 MB |        6.54 |
 
 ### BenchmarkTotalExecutionTimeOfAllPriorityWork
-先入队50个低优先级任务, 再用循环入队200个低, 中, 高优先级任务, 计算这650个任务的总完成时间.  
+先入队50个低优先级任务, 再用循环入队200个低, 中, 高优先级任务, 计算这600个任务的总完成时间.  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
