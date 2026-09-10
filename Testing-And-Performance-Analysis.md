@@ -51,7 +51,7 @@ InvocationCount=1  UnrollFactor=1
 | TestPowerThreadPool  |   685.10 ms | 13.663 ms |  22.449 ms |   672.8 ms |  6.94 |    0.39 | 41000.0000 |         - | 661.65 MB |       21.68 |
 
 ### BenchmarkAsyncWork
-运行50个任务, `每个任务包含3个await Task.Delay(10);`  
+运行50个任务, 每个任务包含3个 `await Task.Delay(10);`  
 ```
 
 BenchmarkDotNet v0.14.0, Windows 11 (10.0.26100.33296) (Hyper-V)
