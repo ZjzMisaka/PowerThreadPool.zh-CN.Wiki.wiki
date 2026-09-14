@@ -35,7 +35,7 @@ PowerThreadPool 能够将异步任务像同步任务一样纳入线程池的统�
 
 PTP做的事情本质上是把异步续体也作为一个`Work`进行管理, 使其继续进入PTP的调度, 控制和统计体系. 这样任务可以享受到暂停, 停止等特性以及`WorkOption`配置在异步任务的每个受管理的续体上继续成立 (例如`WorkPriority`, `ThreadPriority`, `IsBackground`, `LongRunning` 等等).  
 
-**例1. `WorkOption` 中的设置:**  
+**例1. `WorkOption` 中的设置 (以WorkPriority为例):**  
 使用PTP可以使任务整体受到优先级管理且正确编排.  
 若使用`Task`封装的话, 通常只能在以下两种不理想策略之间选择:  
 - "仅开始遵守优先级", 这是最常见的普通封装方式, 优先级只决定异步任务的启动顺序，不决定异步任务的延续执行顺序.  
