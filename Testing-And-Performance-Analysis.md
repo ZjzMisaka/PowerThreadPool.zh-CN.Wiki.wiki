@@ -11,6 +11,8 @@ PowerThreadPool经过了[经过精心测试](https://app.codecov.io/gh/ZjzMisaka
 
 ## [基准测试](https://github.com/ZjzMisaka/PowerThreadPool/actions/runs/35727057498)
 
+> self-hosted runner (i5-14600KF)
+
 ### BenchmarkSyncWork
 运行1,000个任务, 每个任务执行100,000次开平方计算  
 ```
