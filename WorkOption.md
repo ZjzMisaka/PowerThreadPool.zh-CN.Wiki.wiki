@@ -51,6 +51,11 @@ WorkPlacementPolicy WorkPlacementPolicy;
 ```csharp
 bool AutoCheckStopOnAsyncTask;
 ```
+**启用任务跟踪.**  
+若为 true, 可通过 WorkID 对任务进行控制.  
+```csharp
+bool EnableWorkTracking;
+```
 
 ## 枚举
 ```csharp
