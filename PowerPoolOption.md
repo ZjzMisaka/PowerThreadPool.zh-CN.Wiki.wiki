@@ -27,13 +27,13 @@ Action<ExecuteResult<object>> DefaultCallback;
 ```csharp
 bool StartSuspended;
 ```
+**是否存储任务结果.**
+```csharp
+bool ShouldStoreResult;
+```
 **先进先出 (FIFO) 或 后进先出 (LIFO) 或 双端队列 (Deque).**
 ```csharp
 QueueType QueueType;
-```
-**决定线程池启动时是否清除结果存储.**
-```csharp
-bool ClearResultStorageWhenPoolStart;
 ```
 **决定线程池启动时是否清除失败任务的记录.**
 ```csharp
@@ -58,6 +58,11 @@ bool StealOneWorkOnly;
 **表示是否启用指标的收集, 包括计数和持续时间.**
 ```csharp
 bool EnableStatisticsCollection;
+```
+**启用任务跟踪.**  
+若为 true, 可通过 WorkID 对任务进行控制.  
+```csharp
+bool EnableWorkTracking;
 ```
 
 ## 枚举
