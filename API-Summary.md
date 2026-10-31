@@ -64,10 +64,6 @@
 |ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, Task> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
 |ForEach<TSource>(IEnumerable<TSource> source, Action<TSource, int> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
 |ForEach<TSource>(IEnumerable<TSource> source, Func<TSource, int, Task> body, string groupName = null)|为源集合中的每个元素创建一个并行循环, 执行指定操作. |组对象|
-|Watch<TSource>(ConcurrentObservableCollection<TSource> source, Action<TSource> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|监控一个可观察的集合（observable collection）并通过指定的操作处理集合中的每个元素.|组对象|
-|Watch<TSource>(ConcurrentObservableCollection<TSource> source, Func<TSource, Task> body, bool addBackWhenWorkCanceled = true, bool addBackWhenWorkStopped = true, bool addBackWhenWorkFailed = true, string groupName = null)|监控一个可观察的集合（observable collection）并通过指定的操作处理集合中的每个元素.|组对象|
-|StopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|停止监控可观察集合的变化.||
-|ForceStopWatching<TSource>(ConcurrentObservableCollection<TSource> source, bool keepRunning = false)|强制停止监控可观察集合的变化.||
 |Start()|开始运行线程池 (仅当PowerPoolOption.StartSuspended为true时)||
 |ClearResultStorage()|清除结果存储区. |-|
 |ClearResultStorage(WorkID workID)|清除指定任务 ID 的结果存储区. |-|
