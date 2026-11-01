@@ -2,8 +2,8 @@
 |---|---|---|
 |QueueWorkItem<...>(...)|将同步/异步任务加入队列等待执行. |任务ID|
 |PauseIfRequested()|在任务逻辑中调用此函数, 当用户调用 Pause(...) 时可以暂停. |-|
-|StopIfRequested(Func<bool> beforeStop = null)|在任务逻辑中调用此函数, 当用户调用 Stop(...) 时可以停止. <br>为了退出逻辑, 函数会抛出一个 PowerThreadPool.Exceptions.WorkStopException. 不要捕获该异常. <br>如果不希望以这种方式退出逻辑 (例如, 有一些非托管资源需要在退出前释放) , 建议使用 CheckIfRequestedStop. |-|
-|CheckIfRequestedStop()|在任务逻辑中调用此函数, 检查是否请求停止 (如果用户调用 Stop(...)) . <br>若返回 true, 你可以执行一些预操作 (如释放非托管资源) , 然后安全退出逻辑. |是否请求停止|
+|StopIfRequested(Func<bool> beforeStop = null)|在任务逻辑中调用此函数, 当用户调用 Stop(...) 时可以停止. <br>为了退出逻辑, 函数会抛出一个 PowerThreadPool.Exceptions.WorkStopException. 不要捕获该异常. <br>如果不希望以这种方式退出逻辑 (例如, 有一些非托管资源需要在退出前释放) , 建议使用 IsStopRequested. |-|
+|IsStopRequested()|在任务逻辑中调用此函数, 检查是否请求停止 (如果用户调用 Stop(...)) . <br>若返回 true, 你可以执行一些预操作 (如释放非托管资源) , 然后安全退出逻辑. |是否请求停止|
 |Wait(bool helpWhileWaiting = false)|阻塞调用线程, 直到所有任务结束. |-|
 |Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false)|阻塞调用线程, 直到所有任务结束. |-|
 |Wait(WorkID id, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定任务结束. |如果任务未运行则返回 false|

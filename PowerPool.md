@@ -10,13 +10,13 @@ bool EnablePoolIdleCheck;
 [只读]  
 **线程池是否正在运行**
 ```csharp
-bool PoolRunning;
+bool IsRunning;
 ```
 [只读]  
 **线程池是否正在停止 (当用户调用 Stop(...) 时) .**  
-**当线程池空闲时, `PoolStopping` 变为 `false`.**
+**当线程池空闲时, `IsStopping` 变为 `false`.**
 ```csharp
-bool PoolStopping;
+bool IsStopping;
 ```
 [只读]  
 **空闲worker数**
@@ -31,7 +31,7 @@ int WaitingWorkCount;
 [只读]  
 **等待中的任务 ID 列表**
 ```csharp
-IEnumerable<WorkID> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkIds;
 ```
 [只读]  
 **失败的任务数量**  
@@ -70,7 +70,7 @@ long TotalQueueTime;
 **执行的总时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
-long TotalExecuteTime;
+long TotalExecutionTime;
 ```
 [只读]  
 **平均队列等待时间 (毫秒) .**  
@@ -82,7 +82,7 @@ long AverageQueueTime;
 **平均执行时间 (毫秒) .**  
 当线程池重新启动时, 将重置该值. 
 ```csharp
-long AverageExecuteTime;
+long AverageExecutionTime;
 ```
 [只读]  
 **从进入队列到完成的平均总时间 (毫秒) .**  
@@ -323,7 +323,7 @@ WorkID QueueWorkItem<T1, T2, T3, T4, T5, TResult>(Func<T1, T2, T3, T4, T5, Cance
 ```csharp
 void PauseIfRequested();
 void StopIfRequested(Func<bool> beforeStop = null);
-bool CheckIfRequestedStop();
+bool IsStopRequested();
 void Wait(bool helpWhileWaiting = false);
 void Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false);
 bool Wait(WorkID id, bool helpWhileWaiting = false);

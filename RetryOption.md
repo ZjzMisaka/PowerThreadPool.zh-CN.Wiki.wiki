@@ -1,5 +1,5 @@
 ## 属性
-**ImmediateRetry (立即重试) or Requeue (重新排队).**
+**Immediate (立即重试) or Requeue (重新排队).**
 ```csharp
 RetryBehavior RetryBehavior;
 ```
@@ -14,7 +14,7 @@ int MaxRetryCount;
 ```
 ## 枚举
 ```csharp
-enum RetryBehavior { ImmediateRetry, Requeue };
+enum RetryBehavior { Immediate, Requeue };
 ```
 ```csharp
 enum RetryPolicy { Limited, Unlimited };

@@ -3,14 +3,14 @@ PowerPool 类中的许多字段表示线程池的当前状态, 例如活动线�
 [只读]  
 **线程池是否正在运行**
 ```csharp
-bool PoolRunning;
+bool IsRunning;
 ```
 
 [只读]  
 **线程池是否正在停止 (当用户调用 Stop(...) 时)**  
-当线程池空闲时, `PoolStopping` 变为 `false`. 
+当线程池空闲时, `IsStopping` 变为 `false`. 
 ```csharp
-bool PoolStopping;
+bool IsStopping;
 ```
 
 [只读]  
@@ -28,7 +28,7 @@ int WaitingWorkCount;
 [只读]  
 **等待中的任务 ID 列表**
 ```csharp
-IEnumerable<WorkID> WaitingWorkList;
+IEnumerable<WorkID> WaitingWorkIds;
 ```
 
 [只读]  
@@ -74,7 +74,7 @@ long TotalQueueTime;
 **执行的总时间 (毫秒)**  
 当线程池再次启动时, 该值将被重置. 
 ```csharp
-long TotalExecuteTime;
+long TotalExecutionTime;
 ```
 
 [只读]  
@@ -88,7 +88,7 @@ long AverageQueueTime;
 **执行的平均时间 (毫秒)**  
 当线程池再次启动时, 该值将被重置. 
 ```csharp
-long AverageExecuteTime;
+long AverageExecutionTime;
 ```
 
 [只读]  

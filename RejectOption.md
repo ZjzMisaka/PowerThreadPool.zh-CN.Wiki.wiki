@@ -10,5 +10,5 @@ RejectType RejectType;
 ```
 ## 枚举
 ```csharp
-enum RejectType { AbortPolicy, CallerRunsPolicy, DiscardPolicy, DiscardQueuedPolicy };
+enum RejectType { Abort, CallerRuns, Discard, DiscardQueued };
 ```

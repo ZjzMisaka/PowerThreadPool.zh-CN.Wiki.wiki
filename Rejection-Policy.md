@@ -6,16 +6,16 @@
 
 | 策略                    | 描述                                                                                   |
 |-------------------------|----------------------------------------------------------------------------------------|
-| **AbortPolicy**         | 线程池拒绝新工作, 并抛出 `WorkRejectedException` 异常.                                  |
-| **CallerRunsPolicy**    | 调用线程同步执行该工作.                                                                |
-| **DiscardPolicy**       | 新的工作项会被简单地丢弃而丢失.                                                       |
-| **DiscardQueuedPolicy** | 已被入队的任务被丢弃, 为新任务腾出空间.                                        |
+| **Abort**         | 线程池拒绝新工作, 并抛出 `WorkRejectedException` 异常.                                  |
+| **CallerRuns**    | 调用线程同步执行该工作.                                                                |
+| **Discard**       | 新的工作项会被简单地丢弃而丢失.                                                       |
+| **DiscardQueued** | 已被入队的任务被丢弃, 为新任务腾出空间.                                        |
 
 ---
 
 ## 支持的拒绝策略
 
-### 1. AbortPolicy
+### 1. Abort
 
 - **行为:**  
   当线程池已满时, 任何新的工作提交都会被拒绝, 并抛出 `WorkRejectedException` 异常. 
@@ -24,7 +24,7 @@
 - **效果:**  
   提交代码会立即收到异常. 
 
-### 2. CallerRunsPolicy
+### 2. CallerRuns
 
 - **行为:**  
   不再将新工作入队, 而是让调用提交方法的线程**同步地**执行该工作. 
@@ -33,7 +33,7 @@
 - **效果:**  
   提交线程会阻塞, 直到工作完成. 
 
-### 3. DiscardPolicy
+### 3. Discard
 
 - **行为:**  
   新的工作会**被静默丢弃**, 不会被执行或入队. 
@@ -42,7 +42,7 @@
 - **效果:**  
   任务丢失, **调用方不会收到通知**. 
 
-### 4. DiscardQueuedPolicy
+### 4. DiscardQueued
 
 - **行为:**  
   已被入队的任务会被移除 (丢弃) , 新任务插入其位置. 
@@ -60,7 +60,7 @@
 
 - `ThreadQueueLimit` (int):  
   每个线程允许排队的最大任务数, 超过后触发拒绝策略. 
-- `RejectType` (`AbortPolicy`, `CallerRunsPolicy`, `DiscardPolicy`, `DiscardQueuedPolicy`):  
+- `RejectType` (`Abort`, `CallerRuns`, `Discard`, `DiscardQueued`):  
   指定采用哪种拒绝策略. 
 
 **示例:**  
@@ -70,7 +70,7 @@ var options = new PowerPoolOption
     RejectOption = new RejectOption
     {
         ThreadQueueLimit = 100,
-        RejectType = RejectType.AbortPolicy
+        RejectType = RejectType.Abort
     }
 };
 var pool = new PowerPool(options);
@@ -82,19 +82,19 @@ var pool = new PowerPool(options);
 
 | 策略名称             | 抛出异常 | 静默丢弃 | 调用方执行 | 丢弃已入队任务 | 提交线程阻塞 |
 |---------------------|:--------:|:--------:|:------------:|:--------------:|:--------------:|
-| AbortPolicy         | √       | ×       | ×           | ×             | ×             |
-| CallerRunsPolicy    | ×       | ×       | √           | ×             | √             |
-| DiscardPolicy       | ×       | √       | ×           | ×             | ×             |
-| DiscardQueuedPolicy | ×       | ×       | ×           | √             | ×             |
+| Abort         | √       | ×       | ×           | ×             | ×             |
+| CallerRuns    | ×       | ×       | √           | ×             | √             |
+| Discard       | ×       | √       | ×           | ×             | ×             |
+| DiscardQueued | ×       | ×       | ×           | √             | ×             |
 
 ---
 
 ## 最佳实践
 
-- 对于关键工作负载且不能接受任务丢失时, 使用 **AbortPolicy**. 
-- 使用 **CallerRunsPolicy** 提供背压, 避免无限制排队. 
-- 仅对非关键或冗余任务使用 **DiscardPolicy**. 
-- 当希望保留当前的任务时, 使用 **DiscardQueuedPolicy**. 
+- 对于关键工作负载且不能接受任务丢失时, 使用 **Abort**. 
+- 使用 **CallerRuns** 提供背压, 避免无限制排队. 
+- 仅对非关键或冗余任务使用 **Discard**. 
+- 当希望保留当前的任务时, 使用 **DiscardQueued**. 
 
 ---
 

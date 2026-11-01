@@ -20,7 +20,7 @@
 在任务逻辑中插入一个暂停点.   
 **StopIfRequested(...)**  
 在任务逻辑中插入一个停止点, 可以使用 `在停止过程前执行的函数` 作为参数.   
-**CheckIfRequestedStop()**  
+**IsStopRequested()**  
 在任务逻辑中插入一个检查点, 查看是否通过调用 Stop(...) 请求了停止. 
 
 ### 示例代码
@@ -33,7 +33,7 @@ WorkID id0 = powerPool.QueueWorkItem(() =>
     while (true)
     {
         powerPool.PauseIfRequested();
-        if (powerPool.CheckIfRequestedStop())
+        if (powerPool.IsStopRequested())
         {
             return true;
         }
@@ -72,14 +72,14 @@ PowerThreadPool 封装了 `CancellationTokenSource` 和 `ManualResetEvent` 的�
 
 #### 协作控制
 
-可以在任务逻辑中插入 `PauseIfRequested[Async]()`, `StopIfRequested(...)` 或 `CheckIfRequestedStop()` (例如在循环或耗时逻辑的节点中), 以管理执行流程. 当调用 Pause, Resume 或 Stop 函数时, 逻辑将在预期位置暂停, 恢复或停止. 使用任务 ID 作为这些函数的参数可以确保其他任务不受影响.   
+可以在任务逻辑中插入 `PauseIfRequested[Async]()`, `StopIfRequested(...)` 或 `IsStopRequested()` (例如在循环或耗时逻辑的节点中), 以管理执行流程. 当调用 Pause, Resume 或 Stop 函数时, 逻辑将在预期位置暂停, 恢复或停止. 使用任务 ID 作为这些函数的参数可以确保其他任务不受影响.   
 若不将这些语句插入逻辑, 自然也不会产生任何检测与控制带来的性能损耗. 这是协作式控制的另一好处: 对于不需要的用户来说, 此功能是不存在的.  
 - **PauseIfRequested\[Async\]()**：在任务逻辑中调用此函数, 当用户调用 Pause(...) 时, 任务将在此处暂停.   
 - **StopIfRequested(Func\<bool\> beforeStop = null)**：在任务逻辑中调用此函数, 当用户调用 Stop(...) 时, 任务将在此处停止.   
   为了退出逻辑, 该函数将抛出 `PowerThreadPool.Exceptions.WorkStopException`. `WorkStopException` 仅用于停止任务, 不要捕获它, 因为 PowerThreadPool 会处理它.   
   如果你希望在停止之前执行某些操作 (例如释放一些非托管资源)或在某些情况下阻止停止, 建议使用参数 `beforeStop`.   
-  如果不希望以这种方式退出逻辑, 也可以使用 `CheckIfRequestedStop`.   
-- **CheckIfRequestedStop()**：在任务逻辑中调用此函数, 以检查是否已请求停止 (如果用户调用了 Stop(...)).   
+  如果不希望以这种方式退出逻辑, 也可以使用 `IsStopRequested`.   
+- **IsStopRequested()**：在任务逻辑中调用此函数, 以检查是否已请求停止 (如果用户调用了 Stop(...)).   
   当返回 true 时, 你可以执行一些预处理操作 (如释放非托管资源), 然后安全地退出逻辑. 根据情况, 你甚至可以选择忽略停止请求.   
   以这种方式停止任务不会触发 `WorkStopped` 事件, 而是被视为任务已正常完成.  
 - **CancellationToken**：使用传入`CancellationToken`的重载, 你可以在自己的逻辑中使用, 或者将`CancellationToken`传递给第三方使用.  
@@ -125,7 +125,7 @@ WorkID workID = powerPool.QueueWorkItem(() =>
 {
     while (true)
     {
-        if (powerPool.CheckIfRequestedStop())
+        if (powerPool.IsStopRequested())
         {
             // Do something before return
             return;
@@ -213,9 +213,9 @@ powerPool.Fetch<int>(x => x.Result >= 3);
 #### 清除已保存的执行结果
 
 有三种方式可以清除已保存的执行结果：  
-- 将 `PowerPoolOption.ClearResultStorageWhenPoolStart` 设置为 true. 这将在线程池重新进入运行状态时清除已保存的执行结果.   
+- 将 `PowerPoolOption.ClearResultStorageWhenPoolStarts` 设置为 true. 这将在线程池重新进入运行状态时清除已保存的执行结果.   
 ```csharp
-PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStart = true });
+PowerPool powerPool = new PowerPool(new PowerPoolOption() { ClearResultStorageWhenPoolStarts = true });
 ```
 - 将 `Fetch` 函数的可选参数设置为 true (`Fetch(workID, true)`), 这样在调用 `Fetch` 时, 任务 ID 对应的执行结果将被清除.   
 ```csharp

@@ -1,4 +1,4 @@
-如果设置了 `WorkOption.Dependents`, 直到所有依赖的任务执行完毕, 该任务都不会开始. 
+如果设置了 `WorkOption.Dependencies`, 直到所有依赖的任务执行完毕, 该任务都不会开始. 
 
 ```csharp
 WorkID id0 = powerPool.QueueWorkItem(() =>
@@ -16,7 +16,7 @@ powerPool.QueueWorkItem(() =>
 },
 new WorkOption()
 {
-    Dependents = new ConcurrentSet<WorkID>() { id0, id1 }
+    Dependencies = new ConcurrentSet<WorkID>() { id0, id1 }
 });
 ```
 
