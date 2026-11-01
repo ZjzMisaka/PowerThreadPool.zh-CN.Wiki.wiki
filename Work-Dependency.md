@@ -1,6 +1,8 @@
 如果设置了 `WorkOption.Dependencies`, 直到所有依赖的任务执行完毕, 该任务都不会开始. 
 
 ```csharp
+PowerPool powerPool = new PowerPool(new PowerPoolOption { ShouldStoreResult = true });
+
 WorkID id0 = powerPool.QueueWorkItem(() =>
 {
     // Do something
