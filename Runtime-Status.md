@@ -32,20 +32,6 @@ IEnumerable<WorkID> WaitingWorkIds;
 ```
 
 [只读]  
-**失败的任务数量**  
-当线程池再次启动时, 该值将重置为零. 
-```csharp
-int FailedWorkCount;
-```
-
-[只读]  
-**失败的任务 ID 列表**  
-当线程池再次启动时, 该列表将被清空. 
-```csharp
-IEnumerable<WorkID> FailedWorkList;
-```
-
-[只读]  
 **正在运行的worker数量**
 ```csharp
 int RunningWorkerCount;

@@ -43,17 +43,17 @@ int MemberCount;
 |Remove(WorkID workID)|从组中移除任务. |如果任务不存在, 或者任务不属于该组, 则返回 `false`. |
 |Wait(bool helpWhileWaiting = false)|等待直到该组中的所有任务完成. ||
 |Wait(CancellationToken cancellationToken, bool helpWhileWaiting = false)|等待直到该组中的所有任务完成. ||
-|WaitAsync(bool helpWhileWaiting = false)|异步等待直到该组中的所有任务完成. ||
-|WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false)|异步等待直到该组中的所有任务完成. ||
+|WaitAsync()|异步等待直到该组中的所有任务完成. ||
+|WaitAsync(CancellationToken cancellationToken)|异步等待直到该组中的所有任务完成. ||
 |Fetch<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
 |Fetch<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
 |Fetch(bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
 |Fetch(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
 |Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |返回任务结果列表. |
-|FetchAsync<TResult>(bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
-|FetchAsync<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
-|FetchAsync(bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
-|FetchAsync(CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|异步获取任务结果. |返回任务结果列表. |
+|FetchAsync<TResult>(bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
+|FetchAsync<TResult>(CancellationToken cancellationToken, bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
+|FetchAsync(bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
+|FetchAsync(CancellationToken cancellationToken, bool removeAfterFetch = false)|异步获取任务结果. |返回任务结果列表. |
 |Stop()|停止该组中的所有任务. |如果没有线程在运行, 则返回 `false`. |
 |ForceStop()|强制停止该组中的所有任务. |如果没有线程在运行, 则返回 `false`. |
 |Pause()|暂停该组中的所有任务. |返回不存在的任务的ID列表. |

@@ -10,12 +10,6 @@
 |Wait(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定任务结束. |如果任务未运行则返回 false|
 |Wait(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定的任务结束. |返回一个未运行任务的ID列表|
 |Wait(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|阻塞调用线程, 直到指定的任务结束. |返回一个未运行任务的ID列表|
-|WaitAsync(bool helpWhileWaiting = false)|异步阻塞调用线程, 直到所有任务结束. |Task|
-|WaitAsync(CancellationToken cancellationToken, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到所有任务结束. |Task|
-|WaitAsync(WorkID id, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定任务结束. |(Task) 如果任务未运行则返回 false|
-|WaitAsync(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定任务结束. |(Task) 如果任务未运行则返回 false|
-|WaitAsync(IEnumerable<WorkID> idList, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定的任务结束. |(Task) 返回一个未运行任务的ID列表|
-|WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false)|异步阻塞调用线程, 直到指定的任务结束. |(Task) 返回一个未运行任务的ID列表|
 |Fetch<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
 |Fetch(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false)|获取任务结果. |任务结果|
@@ -42,7 +36,7 @@
 |Pause()|暂停所有线程. |-|
 |Pause(WorkID id)|根据 ID 暂停线程. |如果任务 ID 存在|
 |Pause(IEnumerable<WorkID> idList)|根据 ID 列表暂停线程. |返回一个不存在任务的 ID 列表|
-|Resume(bool resumeThreadPausedById = false)|恢复所有线程. |-|
+|Resume(bool resumeWorkPausedByID = false)|恢复所有线程. |-|
 |Resume(WorkID id)|根据 ID 恢复线程. |如果任务 ID 存在|
 |Resume(IEnumerable<WorkID> idList)|根据 ID 列表恢复线程. |返回一个不存在任务的 ID 列表|
 |Cancel()|取消所有未开始运行的任务. |-|
@@ -68,5 +62,4 @@
 |ClearResultStorage()|清除结果存储区. |-|
 |ClearResultStorage(WorkID workID)|清除指定任务 ID 的结果存储区. |-|
 |ClearResultStorage(IEnumerable<WorkID> workIDList)|清除指定任务 ID 列表的结果存储区. |-|
-|ClearFailedWorkRecord()|清除失败的任务记录. |-|
 |Dispose()|尝试停止, 强制停止并终止所有任务线程. |-|

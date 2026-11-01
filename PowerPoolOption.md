@@ -35,10 +35,6 @@ bool ShouldStoreResult;
 ```csharp
 QueueType QueueType;
 ```
-**决定线程池启动时是否清除失败任务的记录.**
-```csharp
-bool ClearFailedWorkRecordWhenPoolStart;
-```
 **创建类型为 `IStealablePriorityCollection<T>` 的 `WorkItemBase` 泛型实例的工厂函数.**
 ```csharp
 Func<IStealablePriorityCollection<WorkItemBase>> CustomQueueFactory;

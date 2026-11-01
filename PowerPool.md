@@ -34,18 +34,6 @@ int WaitingWorkCount;
 IEnumerable<WorkID> WaitingWorkIds;
 ```
 [只读]  
-**失败的任务数量**  
-当线程池重新启动时, 该值将重置为零
-```csharp
-int FailedWorkCount;
-```
-[只读]  
-**失败的任务 ID 列表**  
-当线程池重新启动时, 该列表将被清空
-```csharp
-IEnumerable<WorkID> FailedWorkList;
-```
-[只读]  
 **正在运行的worker数**
 ```csharp
 int RunningWorkerCount;
@@ -330,12 +318,12 @@ bool Wait(WorkID id, bool helpWhileWaiting = false);
 bool Wait(WorkID id, CancellationToken cancellationToken, bool helpWhileWaiting = false);
 List<WorkID> Wait(IEnumerable<WorkID> idList, bool helpWhileWaiting = false);
 List<WorkID> Wait(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool helpWhileWaiting = false);
-async Task WaitAsync();
-async Task WaitAsync(CancellationToken cancellationToken);
-async Task<bool> WaitAsync(WorkID id);
-async Task<bool> WaitAsync(WorkID id, CancellationToken cancellationToken);
-async Task<List<WorkID>> WaitAsync(IEnumerable<WorkID> idList);
-async Task<List<WorkID>> WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken);
+Task WaitAsync();
+Task WaitAsync(CancellationToken cancellationToken);
+Task<bool> WaitAsync(WorkID id);
+Task<bool> WaitAsync(WorkID id, CancellationToken cancellationToken);
+Task<List<WorkID>> WaitAsync(IEnumerable<WorkID> idList);
+Task<List<WorkID>> WaitAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken);
 ExecuteResult<TResult> Fetch<TResult>(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false);
 ExecuteResult<TResult> Fetch<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false);
 ExecuteResult<object> Fetch(WorkID id, bool removeAfterFetch = false, bool helpWhileWaiting = false);
@@ -345,14 +333,14 @@ List<ExecuteResult<TResult>> Fetch<TResult>(IEnumerable<WorkID> idList, Cancella
 List<ExecuteResult<object>> Fetch(IEnumerable<WorkID> idList, bool removeAfterFetch = false, bool helpWhileWaiting = false);
 List<ExecuteResult<object>> Fetch(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false, bool helpWhileWaiting = false);
 List<ExecuteResult<TResult>> Fetch<TResult>(Func<ExecuteResult<TResult>, bool> predicate, bool removeAfterFetch = false, bool helpWhileWaiting = false);
-async Task<ExecuteResult<TResult>> FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false);
-async Task<ExecuteResult<TResult>> FetchAsync<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false);
-async Task<ExecuteResult<object>> FetchAsync(WorkID id, bool removeAfterFetch = false);
-async Task<ExecuteResult<object>> FetchAsync(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false);
-async Task<List<ExecuteResult<TResult>>> FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false);
-async Task<List<ExecuteResult<TResult>>> FetchAsync<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false);
-async Task<List<ExecuteResult<object>>> FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false);
-async Task<List<ExecuteResult<object>>> FetchAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false);
+Task<ExecuteResult<TResult>> FetchAsync<TResult>(WorkID id, bool removeAfterFetch = false);
+Task<ExecuteResult<TResult>> FetchAsync<TResult>(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false);
+Task<ExecuteResult<object>> FetchAsync(WorkID id, bool removeAfterFetch = false);
+Task<ExecuteResult<object>> FetchAsync(WorkID id, CancellationToken cancellationToken, bool removeAfterFetch = false);
+Task<List<ExecuteResult<TResult>>> FetchAsync<TResult>(IEnumerable<WorkID> idList, bool removeAfterFetch = false);
+Task<List<ExecuteResult<TResult>>> FetchAsync<TResult>(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false);
+Task<List<ExecuteResult<object>>> FetchAsync(IEnumerable<WorkID> idList, bool removeAfterFetch = false);
+Task<List<ExecuteResult<object>>> FetchAsync(IEnumerable<WorkID> idList, CancellationToken cancellationToken, bool removeAfterFetch = false);
 bool Stop();
 bool ForceStop();
 bool Stop(WorkID id);
@@ -363,10 +351,10 @@ void Pause();
 bool Pause(WorkID id);
 List<WorkID> Pause(IEnumerable<WorkID> idList);
 void Resume(bool resumeWorkPausedByID = false);
-bool Resume(WorkIDid);
+bool Resume(WorkID id);
 List<WorkID> Resume(IEnumerable<WorkID> idList);
 void Cancel();
-bool Cancel(WorkIDid);
+bool Cancel(WorkID id);
 List<WorkID> Cancel(IEnumerable<WorkID> idList);
 ```
 ### 组
@@ -398,6 +386,5 @@ void Start();
 void ClearResultStorage();
 void ClearResultStorage(WorkID workID);
 void ClearResultStorage(IEnumerable<WorkID> workIDList);
-void ClearFailedWorkRecord();
 void Dispose();
 ```

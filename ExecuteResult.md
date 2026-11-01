@@ -9,7 +9,7 @@ TResult Result;
 ```
 [只读] **任务的状态.**
 ```csharp
-Status Status;
+WorkStatus Status;
 ```
 [Get only] **是否找到结果.**
 ```csharp
