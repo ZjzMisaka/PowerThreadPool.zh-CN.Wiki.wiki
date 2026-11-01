@@ -7,7 +7,7 @@ powerPool.QueueWorkItem(() =>
     throw new Exception("Message");
 }, (res) =>
 {
-    if (res.Status == Status.Failed)
+    if (res.Status == WorkStatus.Failed)
     {
         Console.WriteLine(res.Exception.Message);
     }

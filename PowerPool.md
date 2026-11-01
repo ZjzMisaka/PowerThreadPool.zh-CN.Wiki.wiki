@@ -34,6 +34,12 @@ int WaitingWorkCount;
 IEnumerable<WorkID> WaitingWorkIds;
 ```
 [只读]  
+**异步任务数量**  
+当前已提交且尚未完成的异步任务数量.
+```csharp
+int AsyncWorkCount;
+```
+[Get only]  
 **正在运行的worker数**
 ```csharp
 int RunningWorkerCount;
