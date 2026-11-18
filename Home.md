@@ -33,7 +33,11 @@ PTP适合有复杂同/异步任务控制与管理需求的场景, 例如批处�
 
 ## 安装
 如果你想在项目中使用PowerThreadPool, 可以 [直接从Nuget安装](https://www.nuget.org/packages/PowerThreadPool/) PTP.  
-支持: Net40+ | Net5.0+ | netstandard2.0+  
+支持: .NET Framework 4.0+ | .NET 5.0+ | .NET Standard 2.0+  
+
+```bash
+dotnet add package PowerThreadPool
+```
 
 ## 入门
 ### 开箱即用: 执行一个简单的任务
