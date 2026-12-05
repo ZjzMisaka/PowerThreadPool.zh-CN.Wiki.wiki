@@ -85,8 +85,8 @@ InvocationCount=1  UnrollFactor=1
 | TestPowerThreadPool                       | 344.5 ms |  6.66 ms |   8.18 ms |  1.00 |    0.03 |   1.53 MB |        1.00 |
 
 **例2. 控制原语:**  
-`PauseIfRequested`, `StopIfRequested`这类需要当前`Worker`上下文的控制API, 通常要求在PTP Worker中调用.  
-例如`PauseIfRequested`在无法取得当前`Worker`时会抛出`InvalidOperationException`.  
+`PauseIfRequestedAsync`, `StopIfRequested`这类需要当前`Worker`上下文的控制API, 通常要求在PTP Worker中调用.  
+例如`PauseIfRequestedAsync`在无法取得当前`Worker`时会抛出`InvalidOperationException`.  
 ```csharp
 // Directly get current thread worker since it is guaranteed to exist
 // If not, just let Work execute failed
@@ -95,7 +95,7 @@ if (!GetCurrentThreadWorker(out worker))
     throw new InvalidOperationException("PauseIfRequested must be called on a PowerPool worker thread.");
 }
 ```
-通过续体管理, 用户可以在自己的异步任务中任何地方调用这些原语, 而不需要烦恼为什么 "明明在传入`QueueWorkItem`的函数内部调用了`PauseIfRequested`, 却抛出了`InvalidOperationException`异常" 
+通过续体管理, 用户可以在自己的异步任务中任何地方调用这些原语, 而不需要烦恼为什么 "明明在传入`QueueWorkItem`的函数内部调用了`PauseIfRequestedAsync`, 却抛出了`InvalidOperationException`异常" 
 
 **例3. 执行时间统计:**  
 异步任务被拆成多个在`Worker`上运行的片段后, PTP可以累加这些片段真正占用Worker的时间, 而不是把await外部I/O的等待时间也算入计时.  
